@@ -619,7 +619,7 @@ var CF=(function(){
     var s=x.toFixed(d===undefined?6:d); s=s.replace(/0+$/,"").replace(/\.$/,"");
     return s==="-0"?"0":s; }
   function arPlural(k,one,two,few,many){ k=Math.round(k); if(k<=0) return ""; if(k===1) return one; if(k===2) return two; if(k<=10) return k+" "+few; return k+" "+many; }
-  function joinParts(arr){ arr=arr.filter(function(x){return x;}); return arr.join(" و "); }
+  function joinParts(arr){ arr=arr.filter(function(x){return x;}); return arr.join(" و"); }
   function pad(v,n){ v=String(v); while(v.length<n) v="0"+v; return v; }
 
   /* ---- navigation ---- */
@@ -834,7 +834,7 @@ var CF=(function(){
       $("#lf-hijri").textContent=h2?hijriLabel(h2):"—";
       $("#lf-wd").textContent=wdName({y:Math.round(ly),m:Math.round(lm),d:Math.round(ld)});
       var wk=Math.floor(Math.abs(diff)/7), dy=Math.abs(diff)%7;
-      $("#lf-weeks").textContent=joinParts([arPlural(wk,"أسبوع واحد","أسبوعين","أسابيع","أسبوع"),arPlural(dy,"يوم واحد","يومين","أيام","يوم")])||"0 يوم";
+      $("#lf-weeks").textContent=joinParts([arPlural(wk,"أسبوع","أسبوعين","أسابيع","أسبوع"),arPlural(dy,"يوم","يومين","أيام","يوم")])||"0 يوم";
     }
   }
   $$("#dt-tabs .chip").forEach(function(c){
