@@ -201,6 +201,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
     <div class="kv"><span>عدد الأقساط <i style="font-family:var(--mono);font-size:11px">Payments</i></span><b id="ln-cnt">—</b></div>
     <div class="kv"><span>الفايدة كنسبة من المبلغ <i style="font-family:var(--mono);font-size:11px">Interest / principal</i></span><b id="ln-ratio">—</b></div>
   </div>
+  <p class="note err" id="ln-warn" hidden>القسط ده بيغطي الفايدة بس، ومش بيسدد أي جزء من أصل المبلغ، وأصل المبلغ كله مستحق في آخر شهر. جرّب مدة أقصر.</p>
   <details class="formula">
     <summary>المعادلة المستخدمة <span class="en">Formula</span></summary>
     <p>القسط بيتحسب بمعادلة القرض بأقساط متساوية (annuity): الفايدة الشهرية <b>r</b> = الفايدة السنوية ÷ 12 ÷ 100، وعدد الأقساط <b>n</b> = المدة بالشهور.</p>
@@ -715,6 +716,11 @@ var CF=(function(){
         : "PMT = "+f2(P)+" × "+plain(r,6)+" ÷ (1 − (1 + "+plain(r,6)+")^−"+months+") = "+f2(out.pmt))
       : "اكتب المبلغ والمدة";
     var rows=out.rows, html=[];
+    /* when the instalment only covers the interest, almost nothing goes to the
+       principal and half the loan or more falls due in the last month: say so
+       instead of leaving the reader to work it out from a flat principal column */
+    var lastPrincipal=rows.length?rows[rows.length-1].principal:0;
+    $("#ln-warn").hidden = !(rows.length>1 && lastPrincipal>=P*0.5);
     for(var i=0;i<rows.length;i++){
       var w=rows[i];
       html.push("<tr><td>"+w.m+"</td><td>"+f2(w.payment)+"</td><td>"+f2(w.interest)+"</td><td>"+f2(w.principal)+"</td><td>"+f2(w.balance)+"</td></tr>");
