@@ -466,6 +466,13 @@ var CF=(function(){
       if(bal<=0) break;
       var interest = (timing==="start" && i===1) ? 0 : r2(bal*r);
       var principal, payment;
+      /* the instalment can round to a cent less than the interest that month -
+         at 60% over 360 months with payments at the start of the period the
+         payment is 4,761.90 and the interest 4,761.91, which used to give a
+         negative principal and a balance that climbed for the whole term. The
+         interest is capped at the instalment instead, so principal is never
+         negative and the schedule still ends at zero. */
+      if(interest>r2(pay)) interest=r2(pay);
       if(i===k||bal<=r2(pay)-interest){ principal=r2(bal); payment=r2(principal+interest); }
       else { payment=r2(pay); principal=r2(payment-interest); }
       bal=r2(bal-principal);
