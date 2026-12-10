@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calc Forge — حاسبات في المتصفح: قرض، زكاة، وحدات، تواريخ، نسب</title>
+<meta name="description" content="حاسبات في المتصفح: قرض بجدول سداد كامل، زكاة بالخطوات على أساس الذهب أو الفضة، تحويل وحدات، تاريخ هجري وميلادي والعمر، ونِسب وخصم وضريبة. مفيش حساب ومفيش رفع.">
+<meta name="theme-color" content="#0b0e12">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://josam999.github.io/CalcForge/">
+<meta property="og:image" content="https://josam999.github.io/CalcForge/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calc Forge — حاسبات في المتصفح">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://josam999.github.io/CalcForge/og.png">
+<meta property="og:title" content="Calc Forge — حاسبات في المتصفح">
+<meta property="og:description" content="خمس حاسبات تشتغل كلها على جهازك: قرض وجدول سداد، زكاة بالخطوات، تحويل وحدات، هجري وميلادي والعمر، ونِسب وخصم وضريبة. مفيش حساب ومفيش رفع.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2b53b'/%3E%3Crect x='14' y='12' width='36' height='12' rx='3' fill='%230b0e12'/%3E%3Cg fill='%230b0e12'%3E%3Crect x='14' y='30' width='9' height='9' rx='2'/%3E%3Crect x='27.5' y='30' width='9' height='9' rx='2'/%3E%3Crect x='41' y='30' width='9' height='9' rx='2'/%3E%3Crect x='14' y='43' width='9' height='9' rx='2'/%3E%3Crect x='27.5' y='43' width='9' height='9' rx='2'/%3E%3Crect x='41' y='43' width='9' height='9' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0e12; --card:#121820; --card2:#18202a; --line:#243040;
+  --ink:#e9eff7; --dim:#95a6b8; --dim2:#6d7f93;
+  --gold:#f2b53b; --gold2:#c98a12; --teal:#4fd1c5; --ok:#3ddc97; --bad:#f87171;
+  --r:14px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 420px at 85% -8%,rgba(242,181,59,.16),transparent 60%),
+    radial-gradient(700px 380px at -10% 4%,rgba(79,209,197,.10),transparent 55%),
+    var(--bg);
+  color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;min-height:100vh;padding-bottom:44px;
+}
+a{color:var(--gold)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 14px}
+header.top{display:flex;align-items:center;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.mark{width:52px;height:52px;border-radius:15px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(145deg,#ffd98a,var(--gold) 45%,var(--gold2));box-shadow:0 8px 22px rgba(242,181,59,.28)}
+.mark svg{width:30px;height:30px}
+h1{font-size:25px;margin:0;font-weight:800;letter-spacing:.2px}
+h1 .en{font-family:var(--mono);font-weight:700}
+.tagline{margin:2px 0 0;color:var(--dim);font-size:13.5px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+.badge{font-size:11.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--dim);background:rgba(255,255,255,.02);white-space:nowrap}
+.badge.on{color:var(--ok);border-color:rgba(61,220,151,.3);background:rgba(61,220,151,.07)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{display:flex;align-items:center;gap:11px;text-align:start;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:14px 12px;color:var(--ink);cursor:pointer;font-family:inherit;min-height:76px;
+  transition:border-color .15s,transform .08s,background .15s}
+.tile:active{transform:scale(.985)}
+.tile:hover{border-color:rgba(242,181,59,.45);background:var(--card2)}
+.tile .ic{width:40px;height:40px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;background:rgba(242,181,59,.12);color:var(--gold)}
+.tile .ic svg{width:22px;height:22px}
+.tile .tt{min-width:0}
+.tile b{display:block;font-size:15.5px;font-weight:700;line-height:1.3}
+.tile small{display:block;color:var(--dim);font-size:11.5px;font-family:var(--mono);line-height:1.4}
+.panel{display:none;padding-top:4px}
+.panel.show{display:block}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);color:var(--dim);
+  border-radius:999px;padding:8px 13px;font-size:13px;font-family:inherit;cursor:pointer;margin:6px 0 12px}
+.back:hover{color:var(--ink);border-color:var(--dim2)}
+h2{font-size:20px;margin:0 0 4px;font-weight:800}
+h2 .en{font-family:var(--mono);font-size:14px;color:var(--dim);font-weight:600}
+.hint{margin:0 0 14px;color:var(--dim);font-size:13.5px}
+.fields{display:grid;gap:10px;margin-bottom:12px}
+@media(min-width:560px){.fields.two{grid-template-columns:1fr 1fr}}
+.f{display:block}
+.f>span{display:block;font-size:12.5px;color:var(--dim);margin-bottom:5px}
+.f>span i{font-style:normal;font-family:var(--mono);color:var(--dim2);font-size:11px}
+input,select,button{font-family:inherit}
+input[type=number],input[type=text],select{
+  width:100%;background:var(--card);border:1px solid var(--line);border-radius:11px;color:var(--ink);
+  padding:12px 12px;font-size:16px;outline:none;min-height:48px;direction:ltr;text-align:left}
+input:focus,select:focus{border-color:rgba(242,181,59,.6);box-shadow:0 0 0 3px rgba(242,181,59,.12)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);
+  background-position:calc(0% + 16px) 21px,calc(0% + 21px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-left:34px}
+.row{display:flex;gap:8px}
+.row>*{min-width:0}
+.row select{flex:0 0 40%}
+.res{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:6px 0 14px}
+.big{display:flex;flex-direction:column;gap:2px;padding-bottom:10px;margin-bottom:8px;border-bottom:1px dashed var(--line)}
+.big .lbl{font-size:12.5px;color:var(--dim)}
+.big b{font-size:27px;font-weight:800;color:var(--gold);direction:ltr;unicode-bidi:isolate;text-align:start;line-height:1.2}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0}
+.kv span{color:var(--dim)}
+.kv b{direction:ltr;unicode-bidi:isolate;font-weight:700}
+.kv b.ok{color:var(--ok)}
+.kv b.bad{color:var(--bad)}
+.note{font-size:12.5px;color:var(--dim2);margin:8px 0 0;line-height:1.6}
+details.formula{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0 14px;margin:0 0 14px}
+details.formula summary{cursor:pointer;padding:12px 0;font-size:14px;color:var(--ink);list-style:none}
+details.formula summary::-webkit-details-marker{display:none}
+details.formula summary::after{content:"+";float:left;color:var(--gold);font-family:var(--mono)}
+details.formula[open] summary::after{content:"–"}
+details.formula summary .en{font-family:var(--mono);font-size:11.5px;color:var(--dim2)}
+.formula p{font-size:13px;color:var(--dim);margin:0 0 10px;line-height:1.8}
+.formula .fx{direction:ltr;text-align:left;font-family:var(--mono);font-size:13px;background:#0d131a;border:1px solid var(--line);
+  border-radius:10px;padding:10px 12px;color:var(--teal);overflow-x:auto;white-space:nowrap;margin:0 0 10px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);max-height:52vh;overflow-y:auto;margin-bottom:12px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:420px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid rgba(36,48,64,.7);white-space:nowrap}
+th{position:sticky;top:0;background:#0f151d;color:var(--dim);font-weight:600;font-size:12px;z-index:1}
+td{font-family:var(--mono);direction:ltr;text-align:right}
+tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:rgba(242,181,59,.14);border:1px solid rgba(242,181,59,.4);
+  color:var(--gold);border-radius:11px;padding:12px 16px;font-size:14px;font-weight:600;cursor:pointer;min-height:46px;margin:0 6px 6px 0}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--dim)}
+.btn.done{background:rgba(61,220,151,.14);border-color:rgba(61,220,151,.45);color:var(--ok)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;
+  padding:9px 15px;font-size:13.5px;cursor:pointer;font-family:inherit;white-space:nowrap;min-height:40px}
+.chip.on{background:rgba(242,181,59,.15);border-color:rgba(242,181,59,.5);color:var(--gold);font-weight:600}
+.steps{list-style:none;padding:0;margin:0 0 12px;font-size:13.5px}
+.steps li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(36,48,64,.6)}
+.steps li span{color:var(--dim)}
+.steps li b{direction:ltr;unicode-bidi:isolate}
+.steps li.tot{border-bottom:none;border-top:1px solid var(--line);margin-top:2px;padding-top:10px;font-weight:700}
+.steps li.tot span{color:var(--ink)}
+.warnbox{background:rgba(242,181,59,.07);border:1px solid rgba(242,181,59,.28);border-radius:12px;padding:11px 13px;font-size:12.5px;color:#e7d9b8;line-height:1.7;margin:12px 0}
+.warnbox b{color:var(--gold)}
+.sub{font-size:13px;color:var(--dim);margin:14px 0 6px;font-weight:600}
+.mode{display:none}.mode.show{display:block}
+.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim2);font-size:12px;text-align:center;line-height:1.8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.err{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0b0e12" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="3" width="16" height="5" rx="1.6"/><g fill="#0b0e12" stroke="none"><rect x="4" y="10.5" width="4" height="4" rx="1"/><rect x="10" y="10.5" width="4" height="4" rx="1"/><rect x="16" y="10.5" width="4" height="4" rx="1"/><rect x="4" y="16.5" width="4" height="4" rx="1"/><rect x="10" y="16.5" width="4" height="4" rx="1"/><rect x="16" y="16.5" width="4" height="4" rx="1"/></g></svg>
+  </div>
+  <div>
+    <h1>Calc Forge</h1>
+    <p class="tagline">حاسبات في المتصفح: <b>قرض</b> · <b>زكاة</b> · <b>وحدات</b> · <b>تواريخ</b> · <b>نِسب</b> — كل حاجة بتتحسب على جهازك.</p>
+  </div>
+  <div class="badges">
+    <span class="badge on">يعمل أوفلاين</span>
+    <span class="badge">مفيش رفع</span>
+    <span class="badge">بدون حساب</span>
+  </div>
+</header>
+
+<div class="grid" id="grid">
+  <button class="tile" data-open="loan">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg></span>
+    <span class="tt"><b>القرض</b><small>Loan</small></span>
+  </button>
+  <button class="tile" data-open="zakat">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3m0 12v3M5 12H3m18 0h-2M7 7l1.5 1.5m7 7L17 17M7 17l1.5-1.5m7-7L17 7"/><circle cx="12" cy="12" r="3.6"/></svg></span>
+    <span class="tt"><b>الزكاة</b><small>Zakat</small></span>
+  </button>
+  <button class="tile" data-open="units">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18v8H3z"/><path d="M7 8v3m4-3v5m4-5v3m4-3v5"/></svg></span>
+    <span class="tt"><b>الوحدات</b><small>Units</small></span>
+  </button>
+  <button class="tile" data-open="dates">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4m8-4v4"/></svg></span>
+    <span class="tt"><b>التواريخ</b><small>Dates</small></span>
+  </button>
+  <button class="tile" data-open="pct">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span>
+    <span class="tt"><b>النِسب</b><small>Percent</small></span>
+  </button>
+</div>
+
+<!-- ================= LOAN ================= -->
+<section class="panel" id="p-loan">
+  <button class="back" data-back>← كل الحاسبات</button>
+  <h2>حاسبة القرض <span class="en">Loan</span></h2>
+  <p class="hint">اكتب المبلغ والفايدة والمدة، وهتلاقي القسط الشهري وإجمالي الفايدة وجدول سداد كامل تقدر تنسخه.</p>
+  <div class="fields two">
+    <label class="f"><span>المبلغ <i>Principal</i></span><input id="ln-p" type="number" inputmode="decimal" value="100000" min="0" step="any"></label>
+    <label class="f"><span>الفايدة السنوية % <i>Annual rate</i></span><input id="ln-r" type="number" inputmode="decimal" value="12" min="0" step="any"></label>
+    <label class="f"><span>المدة <i>Term</i></span><span class="row"><input id="ln-n" type="number" inputmode="numeric" value="24" min="1" step="1"><select id="ln-u"><option value="m">شهور</option><option value="y">سنين</option></select></span></label>
+    <label class="f"><span>نوع السداد <i>Payment timing</i></span><select id="ln-t"><option value="end">قسط في آخر الشهر (الشائع)</option><option value="start">قسط في أول الشهر</option></select></label>
+  </div>
+  <div class="res">
+    <div class="big"><span class="lbl">القسط الشهري <i style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Monthly payment</i></span><b id="ln-pmt">—</b></div>
+    <div class="kv"><span>إجمالي المدفوع <i style="font-family:var(--mono);font-size:11px">Total paid</i></span><b id="ln-total">—</b></div>
+    <div class="kv"><span>إجمالي الفايدة <i style="font-family:var(--mono);font-size:11px">Total interest</i></span><b id="ln-int">—</b></div>
+    <div class="kv"><span>عدد الأقساط <i style="font-family:var(--mono);font-size:11px">Payments</i></span><b id="ln-cnt">—</b></div>
+    <div class="kv"><span>الفايدة كنسبة من المبلغ <i style="font-family:var(--mono);font-size:11px">Interest / principal</i></span><b id="ln-ratio">—</b></div>
+  </div>
+  <details class="formula">
+    <summary>المعادلة المستخدمة <span class="en">Formula</span></summary>
+    <p>القسط بيتحسب بمعادلة القرض بأقساط متساوية (annuity): الفايدة الشهرية <b>r</b> = الفايدة السنوية ÷ 12 ÷ 100، وعدد الأقساط <b>n</b> = المدة بالشهور.</p>
+    <div class="fx">PMT = P × r ÷ (1 − (1 + r)<sup>−n</sup>)</div>
+    <div class="fx" id="ln-fx">—</div>
+    <p>لو الفايدة صفر، القسط = المبلغ ÷ عدد الشهور. كل قسط في الجدول: الفايدة = الرصيد × r، وأصل القسط = القسط − الفايدة، والرصيد بينقص بأصل القسط. لو اخترت «أول الشهر»، القسط الأول من غير فايدة والجدول بيتزحزح شهر.</p>
+  </details>
+  <div class="sub">جدول السداد <span style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Amortisation</span></div>
+  <div class="tblwrap">
+    <table id="ln-tbl">
+      <thead><tr><th>#</th><th>القسط</th><th>فايدة</th><th>أصل</th><th>الرصيد</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <button class="btn" id="ln-copy">انسخ الجدول</button>
+  <button class="btn ghost" id="ln-csv">نزّل CSV</button>
+  <p class="note">الأرقام بالعملة اللي بتختارها — الحاسبة مش بتعرف عملة. الفايدة السنوية ثابتة على طول المدة، مفيش مصاريف إدارية ولا تأمين ولا غرامة سداد مبكر.</p>
+</section>
+
+<!-- ================= ZAKAT ================= -->
+<section class="panel" id="p-zakat">
+  <button class="back" data-back>← كل الحاسبات</button>
+  <h2>حاسبة الزكاة <span class="en">Zakat</span></h2>
+  <p class="hint">اكتب اللي معاك واللي عليك، وتختار النصاب على أساس الذهب ولا الفضة. الحاسبة بتوريك الخطوات كلها، مش رقم وبس.</p>
+  <div class="fields two">
+    <label class="f"><span>نقد في اليد <i>Cash</i></span><input id="zk-cash" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
+    <label class="f"><span>أرصدة في البنك <i>Bank balances</i></span><input id="zk-bank" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
+    <label class="f"><span>ذهب — الجرامات <i>Gold grams</i></span><input id="zk-goldg" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
+    <label class="f"><span>سعر جرام الذهب <i>Gold price / gram</i></span><input id="zk-goldp" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
+    <label class="f"><span>فضة — الجرامات <i>Silver grams</i></span><input id="zk-silvg" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
+    <label class="f"><span>سعر جرام الفضة <i>Silver price / gram</i></span><input id="zk-silvp" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
+    <label class="f"><span>أسهم وصناديق <i>Stocks</i></span><input id="zk-stock" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
+    <label class="f"><span>بضاعة تجارية <i>Trade goods</i></span><input id="zk-goods" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
+    <label class="f"><span>فلوس لك عند الناس <i>Owed to you</i></span><input id="zk-rec" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
+    <label class="f"><span>فلوس عليك <i>You owe</i></span><input id="zk-debt" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
+  </div>
+  <div class="sub">أساس النصاب <span style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Nisab basis</span></div>
+  <div class="chips" id="zk-basis">
+    <button class="chip on" data-basis="gold">الذهب — 85 جرام</button>
+    <button class="chip" data-basis="silver">الفضة — 595 جرام</button>
+  </div>
+  <div class="fields two">
+    <label class="f"><span>جرامات النصاب <i>Nisab grams</i></span><input id="zk-ng" type="number" inputmode="decimal" value="85" min="1" step="any"></label>
+    <label class="f"><span>نسبة الزكاة % <i>Rate</i></span><input id="zk-rate" type="number" inputmode="decimal" value="2.5" min="0" step="any"></label>
+  </div>
+  <div class="res">
+    <div class="big"><span class="lbl">الزكاة المستحقة <i style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Zakat due</i></span><b id="zk-due">—</b></div>
+    <div class="kv"><span>الوعاء الزكوي <i style="font-family:var(--mono);font-size:11px">Net zakatable</i></span><b id="zk-base">—</b></div>
+    <div class="kv"><span>قيمة النصاب <i style="font-family:var(--mono);font-size:11px">Nisab value</i></span><b id="zk-nisab">—</b></div>
+    <div class="kv"><span>الحكم <i style="font-family:var(--mono);font-size:11px">Status</i></span><b id="zk-state">—</b></div>
+  </div>
+  <div class="sub">الخطوات <span style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Working</span></div>
+  <ul class="steps" id="zk-steps"></ul>
+  <div class="warnbox"><b>اقرا ده:</b> أسعار الجرام وأساس النصاب وجرامات النصاب كلها أرقام إنت اللي بتدخلها — الحاسبة مش بتجيب سعر ولا بتفتي. النصاب الافتراضي 85 جرام ذهب أو 595 جرام فضة، ولو المذهب اللي بتتبعه مختلف غيّر الجرامات. الحول والحاجات غير العادية (فلوس عليها حول، ديون مشكوك فيها، عروض تجارية) اسأل فيها شيخ — الحاسبة دي مجرد آلة حساب.</div>
+</section>
+
+<!-- ================= UNITS ================= -->
+<section class="panel" id="p-units">
+  <button class="back" data-back>← كل الحاسبات</button>
+  <h2>تحويل الوحدات <span class="en">Units</span></h2>
+  <p class="hint">اكتب في أي خانة والطرف التاني بيتحول في نفس اللحظة — الاتجاهين شغالين.</p>
+  <div class="chips" id="un-cats">
+    <button class="chip on" data-cat="length">الطول</button>
+    <button class="chip" data-cat="weight">الوزن</button>
+    <button class="chip" data-cat="area">المساحة</button>
+    <button class="chip" data-cat="volume">الحجم</button>
+    <button class="chip" data-cat="temp">الحرارة</button>
+    <button class="chip" data-cat="data">البيانات</button>
+  </div>
+  <div class="fields two">
+    <label class="f"><span>من <i>From</i></span><span class="row"><input id="un-a" type="number" inputmode="decimal" value="1" step="any"><select id="un-ua"></select></span></label>
+    <label class="f"><span>إلى <i>To</i></span><span class="row"><input id="un-b" type="number" inputmode="decimal" step="any"><select id="un-ub"></select></span></label>
+  </div>
+  <button class="btn ghost" id="un-swap">⇄ اقلب الاتجاه</button>
+  <div class="res">
+    <div class="big"><span class="lbl">النتيجة <i style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Result</i></span><b id="un-out">—</b></div>
+    <div class="kv"><span>المعادلة <i style="font-family:var(--mono);font-size:11px">Equation</i></span><b id="un-eq">—</b></div>
+    <div class="kv"><span>الوحدة الأساسية <i style="font-family:var(--mono);font-size:11px">Base unit</i></span><b id="un-base">—</b></div>
+  </div>
+  <p class="note" id="un-note"></p>
+</section>
+
+<!-- ================= DATES ================= -->
+<section class="panel" id="p-dates">
+  <button class="back" data-back>← كل الحاسبات</button>
+  <h2>التواريخ <span class="en">Dates</span></h2>
+  <p class="hint">هجري وميلادي في الاتجاهين، والعمر من تاريخ الميلاد، والأيام الباقية لتاريخ.</p>
+  <div class="chips" id="dt-tabs">
+    <button class="chip on" data-dt="conv">تحويل التاريخ</button>
+    <button class="chip" data-dt="age">العمر</button>
+    <button class="chip" data-dt="left">أيام متبقية</button>
+  </div>
+
+  <div class="mode show" id="dt-conv">
+    <div class="chips" id="dt-dir">
+      <button class="chip on" data-dir="g2h">ميلادي ← هجري</button>
+      <button class="chip" data-dir="h2g">هجري ← ميلادي</button>
+    </div>
+    <div class="fields two">
+      <label class="f"><span>اليوم <i>Day</i></span><input id="dt-d" type="number" inputmode="numeric" value="1" min="1" max="31" step="1"></label>
+      <label class="f"><span>الشهر <i>Month</i></span><input id="dt-m" type="number" inputmode="numeric" value="1" min="1" max="12" step="1"></label>
+      <label class="f"><span>السنة <i>Year</i></span><input id="dt-y" type="number" inputmode="numeric" value="2026" min="1900" step="1"></label>
+      <label class="f"><span>&nbsp;</span><button class="btn ghost" id="dt-today" style="width:100%;margin:0">اليوم</button></label>
+    </div>
+    <div class="res">
+      <div class="big"><span class="lbl">النتيجة <i style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Result</i></span><b id="dt-out">—</b></div>
+      <div class="kv"><span>يوم الأسبوع <i style="font-family:var(--mono);font-size:11px">Weekday</i></span><b id="dt-wd">—</b></div>
+      <div class="kv"><span>بالصيغة الرقمية <i style="font-family:var(--mono);font-size:11px">Numeric</i></span><b id="dt-iso">—</b></div>
+    </div>
+  </div>
+
+  <div class="mode" id="dt-age">
+    <div class="fields two">
+      <label class="f"><span>يوم الميلاد <i>Birth day</i></span><input id="ag-d" type="number" inputmode="numeric" value="10" min="1" max="31" step="1"></label>
+      <label class="f"><span>شهر الميلاد <i>Month</i></span><input id="ag-m" type="number" inputmode="numeric" value="4" min="1" max="12" step="1"></label>
+      <label class="f"><span>سنة الميلاد <i>Year</i></span><input id="ag-y" type="number" inputmode="numeric" value="1998" min="1900" step="1"></label>
+    </div>
+    <div class="res">
+      <div class="big"><span class="lbl">العمر <i style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Age</i></span><b id="ag-out">—</b></div>
+      <div class="kv"><span>إجمالي الأيام <i style="font-family:var(--mono);font-size:11px">Total days</i></span><b id="ag-days">—</b></div>
+      <div class="kv"><span>عيد الميلاد الجاي <i style="font-family:var(--mono);font-size:11px">Next birthday</i></span><b id="ag-next">—</b></div>
+      <div class="kv"><span>اتولد يوم <i style="font-family:var(--mono);font-size:11px">Born on</i></span><b id="ag-wd">—</b></div>
+      <div class="kv"><span>تاريخ الميلاد بالهجري <i style="font-family:var(--mono);font-size:11px">Hijri</i></span><b id="ag-hijri">—</b></div>
+    </div>
+  </div>
+
+  <div class="mode" id="dt-left">
+    <div class="fields two">
+      <label class="f"><span>اليوم <i>Day</i></span><input id="lf-d" type="number" inputmode="numeric" value="1" min="1" max="31" step="1"></label>
+      <label class="f"><span>الشهر <i>Month</i></span><input id="lf-m" type="number" inputmode="numeric" value="1" min="1" max="12" step="1"></label>
+      <label class="f"><span>السنة <i>Year</i></span><input id="lf-y" type="number" inputmode="numeric" value="2027" min="1900" step="1"></label>
+    </div>
+    <div class="res">
+      <div class="big"><span class="lbl">الباقي <i style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Days left</i></span><b id="lf-out">—</b></div>
+      <div class="kv"><span>التاريخ بالهجري <i style="font-family:var(--mono);font-size:11px">Hijri</i></span><b id="lf-hijri">—</b></div>
+      <div class="kv"><span>يوم الأسبوع <i style="font-family:var(--mono);font-size:11px">Weekday</i></span><b id="lf-wd">—</b></div>
+      <div class="kv"><span>الأسابيع <i style="font-family:var(--mono);font-size:11px">Weeks</i></span><b id="lf-weeks">—</b></div>
+    </div>
+  </div>
+  <p class="note">التحويل الهجري بيستخدم <b>تقويم أم القرى</b> (المملكة العربية السعودية)، من سنة 1400 لـ 1499 هجري (1979 – 2076 ميلادي). الهجري في بلاد تانية أو في طرق حساب تانية ممكن يفرق <b>يوم</b> عن أم القرى، فلو التاريخ مهم (صيام، عيد، عقد) أكّده على تقويم بلدك. العمر والأيام بتتحسب على تاريخ جهازك.</p>
+</section>
+
+<!-- ================= PERCENT ================= -->
+<section class="panel" id="p-pct">
+  <button class="back" data-back>← كل الحاسبات</button>
+  <h2>النِسب <span class="en">Percent</span></h2>
+  <p class="hint">نسبة من رقم، زيادة ونقصان، خصم، ضريبة، وتقسيم الفاتورة.</p>
+  <div class="chips" id="pc-tabs">
+    <button class="chip on" data-pc="of">نسبة</button>
+    <button class="chip" data-pc="disc">خصم</button>
+    <button class="chip" data-pc="vat">ضريبة</button>
+    <button class="chip" data-pc="tip">بقشيش وتقسيم</button>
+  </div>
+
+  <div class="mode show" id="pc-of">
+    <div class="fields two">
+      <label class="f"><span>الرقم <i>Number</i></span><input id="pc-n" type="number" inputmode="decimal" value="2400" step="any"></label>
+      <label class="f"><span>النسبة % <i>Percent</i></span><input id="pc-p" type="number" inputmode="decimal" value="15" step="any"></label>
+    </div>
+    <div class="res">
+      <div class="big"><span class="lbl"><span id="pc-of-lbl">15%</span> من <span id="pc-of-num">2400</span></span><b id="pc-of-out">—</b></div>
+      <div class="kv"><span>الرقم + النسبة <i style="font-family:var(--mono);font-size:11px">Increase</i></span><b id="pc-inc">—</b></div>
+      <div class="kv"><span>الرقم − النسبة <i style="font-family:var(--mono);font-size:11px">Decrease</i></span><b id="pc-dec">—</b></div>
+      <div class="kv"><span>الفرق <i style="font-family:var(--mono);font-size:11px">Difference</i></span><b id="pc-diff">—</b></div>
+    </div>
+  </div>
+
+  <div class="mode" id="pc-disc">
+    <div class="fields two">
+      <label class="f"><span>السعر قبل الخصم <i>Price</i></span><input id="ds-p" type="number" inputmode="decimal" value="1200" step="any"></label>
+      <label class="f"><span>الخصم % <i>Discount</i></span><input id="ds-d" type="number" inputmode="decimal" value="25" step="any"></label>
+    </div>
+    <div class="res">
+      <div class="big"><span class="lbl">السعر بعد الخصم <i style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Final price</i></span><b id="ds-out">—</b></div>
+      <div class="kv"><span>المبلغ الموفّر <i style="font-family:var(--mono);font-size:11px">You save</i></span><b id="ds-save">—</b></div>
+      <div class="kv"><span>نسبة السعر النهائي <i style="font-family:var(--mono);font-size:11px">Final as %</i></span><b id="ds-pct">—</b></div>
+    </div>
+  </div>
+
+  <div class="mode" id="pc-vat">
+    <div class="fields two">
+      <label class="f"><span>المبلغ <i>Amount</i></span><input id="vt-a" type="number" inputmode="decimal" value="1000" step="any"></label>
+      <label class="f"><span>نسبة الضريبة % <i>VAT rate</i></span><input id="vt-r" type="number" inputmode="decimal" value="14" step="any"></label>
+    </div>
+    <div class="chips">
+      <button class="chip" data-vat="14">14% — مصر</button>
+      <button class="chip" data-vat="15">15%</button>
+      <button class="chip" data-vat="5">5%</button>
+    </div>
+    <div class="res">
+      <div class="big"><span class="lbl">بعد إضافة الضريبة <i style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Add VAT</i></span><b id="vt-add">—</b></div>
+      <div class="kv"><span>قيمة الضريبة <i style="font-family:var(--mono);font-size:11px">VAT amount</i></span><b id="vt-amt">—</b></div>
+      <div class="kv"><span>لو المبلغ شامل الضريبة <i style="font-family:var(--mono);font-size:11px">Remove VAT</i></span><b id="vt-rem">—</b></div>
+      <div class="kv"><span>الضريبة جوّه المبلغ الشامل <i style="font-family:var(--mono);font-size:11px">VAT inside</i></span><b id="vt-in">—</b></div>
+    </div>
+    <p class="note">سعر الضريبة القياسي في مصر 14%، وإنت اللي بتغيّره. فيه سلع وخدمات بنسب تانية أو معفاة، فاتأكد من النسبة اللي على الفاتورة.</p>
+  </div>
+
+  <div class="mode" id="pc-tip">
+    <div class="fields two">
+      <label class="f"><span>الفاتورة <i>Bill</i></span><input id="tp-b" type="number" inputmode="decimal" value="600" step="any"></label>
+      <label class="f"><span>البقشيش % <i>Tip</i></span><input id="tp-t" type="number" inputmode="decimal" value="12" step="any"></label>
+      <label class="f"><span>عدد الأشخاص <i>Split</i></span><input id="tp-n" type="number" inputmode="numeric" value="4" min="1" step="1"></label>
+    </div>
+    <div class="res">
+      <div class="big"><span class="lbl">الإجمالي <i style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Total</i></span><b id="tp-tot">—</b></div>
+      <div class="kv"><span>البقشيش <i style="font-family:var(--mono);font-size:11px">Tip</i></span><b id="tp-amt">—</b></div>
+      <div class="kv"><span>نصيب الشخص <i style="font-family:var(--mono);font-size:11px">Per person</i></span><b id="tp-per">—</b></div>
+      <div class="kv"><span>نصيب الشخص قبل البقشيش <i style="font-family:var(--mono);font-size:11px">Each, bill only</i></span><b id="tp-per2">—</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="foot">
+  كل الحسابات بتتم في المتصفح على جهازك — مفيش سيرفر ومفيش رفع ومفيش حساب.<br>
+  <span style="font-family:var(--mono);font-size:11px">Calc Forge · one HTML file · works offline</span>
+</div>
+</div>
+<script>
+/*CORE-START*/
+var CF=(function(){
+  "use strict";
+  function n(v){ var x=typeof v==="number"?v:parseFloat(v); return isFinite(x)?x:0; }
+  function r2(x){ return Math.round((x+Number.EPSILON)*100)/100; }
+
+  /* ---------- loan ---------- */
+  function pmt(P,annualPct,nMonths,timing){
+    P=n(P); var r=n(annualPct)/1200, k=n(nMonths);
+    if(k<=0) return 0;
+    var p;
+    if(r===0){ p=P/k; }
+    else { p=P*r/(1-Math.pow(1+r,-k)); }
+    if(timing==="start"){ p = r===0 ? p : p/(1+r); }
+    return p;
+  }
+  function loan(P,annualPct,nMonths,timing){
+    P=n(P); var k=Math.round(n(nMonths)), r=n(annualPct)/1200;
+    if(k<=0||P<=0) return {pmt:0,total:0,interest:0,rows:[],n:0};
+    var pay=pmt(P,annualPct,k,timing), rows=[], bal=P, totalPay=0, totalInt=0;
+    for(var i=1;i<=k;i++){
+      var interest = (timing==="start" && i===1) ? 0 : r2(bal*r);
+      var principal, payment;
+      if(i===k){ principal=r2(bal); payment=r2(principal+interest); }
+      else { payment=r2(pay); principal=r2(payment-interest); }
+      bal=r2(bal-principal);
+      if(bal<0) bal=0;
+      totalPay=r2(totalPay+payment); totalInt=r2(totalInt+interest);
+      rows.push({m:i,payment:payment,interest:interest,principal:principal,balance:bal});
+    }
+    return {pmt:r2(pay),total:totalPay,interest:totalInt,rows:rows,n:k};
+  }
+
+  /* ---------- zakat ---------- */
+  function zakat(o){
+    o=o||{};
+    var goldValue=n(o.goldGrams)*n(o.goldPrice),
+        silverValue=n(o.silvGrams)*n(o.silvPrice),
+        items=[
+          ["نقد في اليد",n(o.cash)],
+          ["أرصدة في البنك",n(o.bank)],
+          ["ذهب: "+n(o.goldGrams)+" جم × "+n(o.goldPrice),goldValue],
+          ["فضة: "+n(o.silvGrams)+" جم × "+n(o.silvPrice),silverValue],
+          ["أسهم وصناديق",n(o.stocks)],
+          ["بضاعة تجارية",n(o.goods)],
+          ["فلوس لك عند الناس",n(o.receivable)]
+        ],
+        owned=0,steps=[],i;
+    for(i=0;i<items.length;i++){ if(items[i][1]!==0){ steps.push({label:items[i][0],value:r2(items[i][1])}); owned+=items[i][1]; } }
+    owned=r2(owned);
+    var debts=r2(n(o.debts)), base=r2(owned-debts);
+    var grams=n(o.nisabGrams), price=o.basis==="silver"?n(o.silvPrice):n(o.goldPrice);
+    var nisabValue=r2(grams*price), rate=n(o.rate), due=0, status="";
+    if(nisabValue<=0){ status="محتاج سعر الجرام"; }
+    else if(base<nisabValue){ status="ما تجبش الزكاة"; }
+    else { status="تجب الزكاة"; due=r2(base*rate/100); }
+    return {items:items,steps:steps,owned:owned,debts:debts,base:base,nisabValue:nisabValue,
+            grams:grams,price:price,basis:o.basis,rate:rate,due:due,status:status};
+  }
+
+  /* ---------- units ---------- */
+  var UNITS={
+    length:{base:"متر",u:[["mm",0.001,"ملليمتر","mm"],["cm",0.01,"سنتيمتر","cm"],["m",1,"متر","m"],["km",1000,"كيلومتر","km"],
+      ["in",0.0254,"بوصة","in"],["ft",0.3048,"قدم","ft"],["yd",0.9144,"ياردة","yd"],["mi",1609.344,"ميل","mi"],["nmi",1852,"ميل بحري","nmi"]]},
+    weight:{base:"كيلوجرام",u:[["mg",0.000001,"ملليجرام","mg"],["g",0.001,"جرام","g"],["kg",1,"كيلوجرام","kg"],["t",1000,"طن","t"],
+      ["lb",0.45359237,"باوند","lb"],["oz",0.028349523125,"أونصة","oz"]]},
+    area:{base:"متر مربع",u:[["cm2",0.0001,"سنتيمتر مربع","cm²"],["m2",1,"متر مربع","m²"],["km2",1000000,"كيلومتر مربع","km²"],
+      ["fed",4200.833,"فدان","feddan"],["ac",4046.8564224,"أكر","acre"],["ha",10000,"هكتار","ha"],["ft2",0.09290304,"قدم مربع","ft²"]]},
+    volume:{base:"لتر",u:[["ml",0.001,"ملليلتر","ml"],["l",1,"لتر","l"],["m3",1000,"متر مكعب","m³"],["cm3",0.001,"سنتيمتر مكعب","cm³"],
+      ["galus",3.785411784,"جالون أمريكي","US gal"],["galuk",4.54609,"جالون بريطاني","UK gal"],["cup",0.2365882365,"كوب أمريكي","cup"],
+      ["pintus",0.473176473,"باينت أمريكي","US pt"],["floz",0.0295735295625,"أونصة سائلة أمريكية","US fl oz"],["tbsp",0.01478676478125,"معلقة كبيرة","tbsp"]]},
+    temp:{base:"درجة مئوية",u:[["c",0,"مئوية","°C"],["f",0,"فهرنهايت","°F"],["k",0,"كلفن","K"]]},
+    data:{base:"بايت",u:[["b",0.125,"بت","bit"],["B",1,"بايت","byte"],["KB",1024,"كيلوبايت","KB"],["MB",1048576,"ميجابايت","MB"],
+      ["GB",1073741824,"جيجابايت","GB"],["TB",1099511627776,"تيرابايت","TB"]]}
+  };
+  function tempTo(from,v){
+    if(from==="c") return v;
+    if(from==="f") return (v-32)*5/9;
+    return v-273.15;
+  }
+  function tempFrom(to,c){
+    if(to==="c") return c;
+    if(to==="f") return c*9/5+32;
+    return c+273.15;
+  }
+  function convert(cat,from,to,v){
+    v=n(v); var U=UNITS[cat]; if(!U) return NaN;
+    if(cat==="temp") return tempFrom(to,tempTo(from,v));
+    var f=null,t=null;
+    for(var i=0;i<U.u.length;i++){ if(U.u[i][0]===from) f=U.u[i][1]; if(U.u[i][0]===to) t=U.u[i][1]; }
+    if(f===null||t===null||t===0) return NaN;
+    return v*f/t;
+  }
+  function unitLabel(cat,key){
+    var U=UNITS[cat]; if(!U) return key;
+    for(var i=0;i<U.u.length;i++) if(U.u[i][0]===key) return U.u[i][2]+" ("+U.u[i][3]+")";
+    return key;
+  }
+
+  /* ---------- dates ---------- */
+  var UQ_Y0=1400, UQ_JDN0=2444198, UQ_YEARS=100;
+  var UQ=[3371,1354,3749,1874,1769,874,2733,1365,2725,2898,2985,1460,2490,1243,605,1325,2725,2772,2794,1389,1213,573,2333,2709,2890,2906,1389,694,2363,1179,1621,1705,1876,2922,1388,2733,1365,2857,2962,2985,1492,2778,1370,2731,1429,1865,1892,2986,1461,694,2646,3370,3733,1834,1877,858,2397,1179,2637,3366,3411,1450,2733,1206,2647,1319,2709,2890,2901,876,2478,1206,2710,2890,3493,1490,1497,732,2413,1197,1621,1746,2921,884,2486,1239,683,1355,1701,1874,2921,1387,685,2381,3221,3402,3749,1738,2773,1366];
+  function gregToJdn(y,m,d){
+    var a=Math.floor((14-m)/12), yy=y+4800-a, mm=m+12*a-3;
+    return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;
+  }
+  function jdnToGreg(j){
+    var a=j+32044, b=Math.floor((4*a+3)/146097), c=a-Math.floor(146097*b/4),
+        d=Math.floor((4*c+3)/1461), e=c-Math.floor(1461*d/4), m=Math.floor((5*e+2)/153);
+    return {y:100*b+d-4800+Math.floor(m/10), m:m+3-12*Math.floor(m/10), d:e-Math.floor((153*m+2)/5)+1};
+  }
+  function uqYearLen(y){ var b=UQ[y-UQ_Y0]||0, s=0; for(var m=0;m<12;m++) s+=((b>>m)&1)?30:29; return s; }
+  function uqMonthLen(y,m){ var b=UQ[y-UQ_Y0]||0; return ((b>>(12-m))&1)?30:29; }
+  function hijriToJdn(y,m,d){
+    if(y<UQ_Y0||y>=UQ_Y0+UQ_YEARS) return null;
+    var j=UQ_JDN0,yy;
+    for(yy=UQ_Y0;yy<y;yy++) j+=uqYearLen(yy);
+    for(var mm=1;mm<m;mm++) j+=uqMonthLen(y,mm);
+    return j+d-1;
+  }
+  function jdnToHijri(j){
+    var end=UQ_JDN0,i;
+    for(i=0;i<UQ_YEARS;i++) end+=uqYearLen(UQ_Y0+i);
+    if(j<UQ_JDN0||j>=end) return null;
+    var y=UQ_Y0, rest=j-UQ_JDN0, len;
+    while(true){ len=uqYearLen(y); if(rest<len) break; rest-=len; y++; }
+    var m=1, ml;
+    while(true){ ml=uqMonthLen(y,m); if(rest<ml) break; rest-=ml; m++; }
+    return {y:y,m:m,d:rest+1};
+  }
+  function validGreg(y,m,d){
+    y=Math.round(n(y)); m=Math.round(n(m)); d=Math.round(n(d));
+    if(!(y>=1&&y<=9999)||!(m>=1&&m<=12)||!(d>=1&&d<=31)) return false;
+    var dt=new Date(Date.UTC(y,m-1,d));
+    return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d;
+  }
+  function validHijri(y,m,d){
+    y=Math.round(n(y)); m=Math.round(n(m)); d=Math.round(n(d));
+    if(y<UQ_Y0||y>=UQ_Y0+UQ_YEARS||m<1||m>12) return false;
+    return d>=1&&d<=uqMonthLen(y,m);
+  }
+  function gregToHijri(y,m,d){
+    if(!validGreg(y,m,d)) return null;
+    return jdnToHijri(gregToJdn(Math.round(n(y)),Math.round(n(m)),Math.round(n(d))));
+  }
+  function hijriToGreg(y,m,d){
+    if(!validHijri(y,m,d)) return null;
+    var j=hijriToJdn(Math.round(n(y)),Math.round(n(m)),Math.round(n(d)));
+    return j===null?null:jdnToGreg(j);
+  }
+  function weekday(j){ return ((j+1)%7+7)%7; }
+  function daysInMonth(y,m){ return new Date(Date.UTC(y,m,0)).getUTCDate(); }
+  function ageFrom(by,bm,bd,ty,tm,td){
+    if(!validGreg(by,bm,bd)||!validGreg(ty,tm,td)) return null;
+    by=Math.round(n(by));bm=Math.round(n(bm));bd=Math.round(n(bd));
+    ty=Math.round(n(ty));tm=Math.round(n(tm));td=Math.round(n(td));
+    var y=ty-by, m=tm-bm, d=td-bd;
+    if(d<0){ m--; var pm=tm-1||12, py=pm===12?ty-1:ty; d+=daysInMonth(py,pm); }
+    if(m<0){ y--; m+=12; }
+    var days=gregToJdn(ty,tm,td)-gregToJdn(by,bm,bd);
+    return {y:y,m:m,d:d,days:days};
+  }
+  function daysUntil(ty,tm,td,cy,cm,cd){
+    if(!validGreg(ty,tm,td)||!validGreg(cy,cm,cd)) return null;
+    return gregToJdn(Math.round(n(ty)),Math.round(n(tm)),Math.round(n(td)))
+          -gregToJdn(Math.round(n(cy)),Math.round(n(cm)),Math.round(n(cd)));
+  }
+
+  /* ---------- percent ---------- */
+  function pctOf(v,p){ return n(v)*n(p)/100; }
+  function pctInc(v,p){ return n(v)*(1+n(p)/100); }
+  function pctDec(v,p){ return n(v)*(1-n(p)/100); }
+  function discount(price,p){ var off=n(price)*n(p)/100; return {off:r2(off),final:r2(n(price)-off)}; }
+  function vatAdd(amount,rate){ var v=n(amount)*n(rate)/100; return {vat:r2(v),total:r2(n(amount)+v)}; }
+  function vatRemove(gross,rate){ var net=n(gross)/(1+n(rate)/100); return {net:r2(net),vat:r2(n(gross)-net)}; }
+  function tipSplit(bill,rate,people){
+    var k=Math.max(1,Math.round(n(people))), t=n(bill)*n(rate)/100, total=n(bill)+t;
+    return {tip:r2(t),total:r2(total),per:r2(total/k),perBill:r2(n(bill)/k)};
+  }
+
+  return {n:n,r2:r2,pmt:pmt,loan:loan,zakat:zakat,UNITS:UNITS,convert:convert,unitLabel:unitLabel,
+    gregToJdn:gregToJdn,jdnToGreg:jdnToGreg,hijriToJdn:hijriToJdn,jdnToHijri:jdnToHijri,
+    gregToHijri:gregToHijri,hijriToGreg:hijriToGreg,validGreg:validGreg,validHijri:validHijri,weekday:weekday,
+    ageFrom:ageFrom,daysUntil:daysUntil,pctOf:pctOf,pctInc:pctInc,pctDec:pctDec,discount:discount,
+    vatAdd:vatAdd,vatRemove:vatRemove,tipSplit:tipSplit,UQ_Y0:UQ_Y0,UQ_YEARS:UQ_YEARS};
+})();
+/*CORE-END*/
+/* ================= UI ================= */
+(function(){
+  "use strict";
+  var $=function(s){return document.querySelector(s)};
+  var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var GR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var GREN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var HJ=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+  var WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+
+  function f2(x){ if(x===null||!isFinite(x)) return "—";
+    return x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function fu(x){ if(x===null||!isFinite(x)) return "—";
+    var a=Math.abs(x), d=a===0?2:(a>=1000?2:(a>=1?4:6));
+    return x.toLocaleString("en-US",{maximumFractionDigits:d}); }
+  function plain(x,d){ if(!isFinite(x)) return "";
+    var s=x.toFixed(d===undefined?6:d); s=s.replace(/0+$/,"").replace(/\.$/,"");
+    return s==="-0"?"0":s; }
+  function pad(v,n){ v=String(v); while(v.length<n) v="0"+v; return v; }
+
+  /* ---- navigation ---- */
+  var grid=$("#grid");
+  function openPanel(name){
+    grid.style.display="none";
+    $$(".panel").forEach(function(p){ p.classList.toggle("show", p.id==="p-"+name); });
+    window.scrollTo(0,0);
+    recalc(name);
+  }
+  function closePanels(){
+    $$(".panel").forEach(function(p){ p.classList.remove("show"); });
+    grid.style.display="";
+    window.scrollTo(0,0);
+  }
+  $$(".tile").forEach(function(t){ t.addEventListener("click",function(){ openPanel(t.getAttribute("data-open")); }); });
+  $$("[data-back]").forEach(function(b){ b.addEventListener("click",closePanels); });
+  function recalc(name){
+    if(name==="loan") loanCalc();
+    else if(name==="zakat") zakatCalc();
+    else if(name==="units") unitsCalc("a");
+    else if(name==="dates") datesCalc();
+    else if(name==="pct") pctCalc();
+  }
+
+  /* ---- copy ---- */
+  function copyText(txt,btn){
+    function done(){ if(!btn) return; var old=btn.getAttribute("data-old")||btn.textContent;
+      btn.setAttribute("data-old",old); btn.textContent="اتنسخ ✓"; btn.classList.add("done");
+      setTimeout(function(){ btn.textContent=old; btn.classList.remove("done"); },1500); }
+    function fb(){ var ta=document.createElement("textarea"); ta.value=txt;
+      ta.style.position="fixed"; ta.style.top="0"; ta.style.opacity="0"; document.body.appendChild(ta);
+      ta.focus(); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){} ta.remove(); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,fb); }
+    else fb();
+  }
+
+  /* ---- loan ---- */
+  var LN=null;
+  function loanCalc(){
+    var P=CF.n($("#ln-p").value), rate=CF.n($("#ln-r").value), term=CF.n($("#ln-n").value),
+        unit=$("#ln-u").value, timing=$("#ln-t").value;
+    var months=unit==="y"?Math.round(term*12):Math.round(term);
+    var capped=false;
+    if(months>600){ months=600; capped=true; }
+    var out=CF.loan(P,rate,months,timing); LN=out;
+    $("#ln-pmt").textContent=f2(out.pmt);
+    $("#ln-total").textContent=f2(out.total);
+    $("#ln-int").textContent=f2(out.interest);
+    $("#ln-cnt").textContent=out.n?String(out.n):"—";
+    $("#ln-ratio").textContent=P>0?f2(out.interest/P*100)+" %":"—";
+    var r=rate/1200;
+    $("#ln-fx").textContent = (months>0&&P>0)
+      ? (r===0
+        ? "PMT = "+f2(P)+" ÷ "+months+" = "+f2(out.pmt)
+        : "PMT = "+f2(P)+" × "+plain(r,6)+" ÷ (1 − (1 + "+plain(r,6)+")^−"+months+") = "+f2(out.pmt))
+      : "اكتب المبلغ والمدة";
+    var rows=out.rows, html=[];
+    for(var i=0;i<rows.length;i++){
+      var w=rows[i];
+      html.push("<tr><td>"+w.m+"</td><td>"+f2(w.payment)+"</td><td>"+f2(w.interest)+"</td><td>"+f2(w.principal)+"</td><td>"+f2(w.balance)+"</td></tr>");
+    }
+    $("#ln-tbl").querySelector("tbody").innerHTML = html.length?html.join(""):
+      "<tr><td colspan='5' style='text-align:center;color:var(--dim)'>اكتب مبلغ ومدة أكبر من صفر</td></tr>";
+    if(capped) $("#ln-cnt").textContent=String(months)+" (أقصى مدة)";
+  }
+  function loanTableText(sep){
+    var head=["#","القسط","فايدة","أصل","الرصيد"], lines=[head.join(sep)];
+    if(!LN) return "";
+    LN.rows.forEach(function(w){
+      lines.push([w.m,w.payment.toFixed(2),w.interest.toFixed(2),w.principal.toFixed(2),w.balance.toFixed(2)].join(sep));
+    });
+    return lines.join("\n");
+  }
+  ["ln-p","ln-r","ln-n"].forEach(function(id){ $("#"+id).addEventListener("input",loanCalc); });
+  ["ln-u","ln-t"].forEach(function(id){ $("#"+id).addEventListener("change",loanCalc); });
+  $("#ln-copy").addEventListener("click",function(){ copyText(loanTableText("\t"),this); });
+  $("#ln-csv").addEventListener("click",function(){
+    var csv="\ufeff"+loanTableText(",");
+    var blob=new Blob([csv],{type:"text/csv;charset=utf-8"}), url=URL.createObjectURL(blob);
+    var a=document.createElement("a"); a.href=url; a.download="calcforge-loan.csv";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(url);},4000);
+  });
+
+  /* ---- zakat ---- */
+  var basis="gold";
+  $$("#zk-basis .chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      basis=c.getAttribute("data-basis");
+      $$("#zk-basis .chip").forEach(function(x){ x.classList.toggle("on",x===c); });
+      $("#zk-ng").value = basis==="gold"?"85":"595";
+      zakatCalc();
+    });
+  });
+  function zakatCalc(){
+    var z=CF.zakat({
+      cash:$("#zk-cash").value, bank:$("#zk-bank").value,
+      goldGrams:$("#zk-goldg").value, goldPrice:$("#zk-goldp").value,
+      silvGrams:$("#zk-silvg").value, silvPrice:$("#zk-silvp").value,
+      stocks:$("#zk-stock").value, goods:$("#zk-goods").value,
+      receivable:$("#zk-rec").value, debts:$("#zk-debt").value,
+      basis:basis, nisabGrams:$("#zk-ng").value, rate:$("#zk-rate").value
+    });
+    $("#zk-due").textContent = z.status==="تجب الزكاة"?f2(z.due):"—";
+    $("#zk-base").textContent=f2(z.base);
+    $("#zk-nisab").textContent=z.nisabValue>0?f2(z.nisabValue):"اكتب سعر الجرام";
+    var st=$("#zk-state");
+    st.textContent=z.status;
+    st.className = z.status==="تجب الزكاة"?"ok":(z.status==="ما تجبش الزكاة"?"":"bad");
+    var li=[];
+    z.steps.forEach(function(s){ li.push("<li><span>"+s.label+"</span><b>"+f2(s.value)+"</b></li>"); });
+    li.push("<li class='tot'><span>إجمالي اللي تملكه</span><b>"+f2(z.owned)+"</b></li>");
+    if(z.debts>0) li.push("<li><span>ناقص فلوس عليك</span><b>−"+f2(z.debts)+"</b></li>");
+    li.push("<li class='tot'><span>الوعاء الزكوي</span><b>"+f2(z.base)+"</b></li>");
+    li.push("<li><span>النصاب = "+(z.basis==="gold"?"الذهب":"الفضة")+" "+(z.grams||0)+" جم × سعر الجرام "+(z.price?f2(z.price):"؟")+"</span><b>"+(z.nisabValue>0?f2(z.nisabValue):"—")+"</b></li>");
+    li.push("<li><span>الوعاء "+(z.nisabValue>0?(z.base>=z.nisabValue?"≥":"<"):"؟")+" النصاب</span><b>"+z.status+"</b></li>");
+    if(z.status==="تجب الزكاة")
+      li.push("<li><span>الزكاة = "+f2(z.base)+" × "+(z.rate||0)+"%</span><b>"+f2(z.due)+"</b></li>");
+    $("#zk-steps").innerHTML=li.join("");
+  }
+  ["zk-cash","zk-bank","zk-goldg","zk-goldp","zk-silvg","zk-silvp","zk-stock","zk-goods","zk-rec","zk-debt","zk-ng","zk-rate"]
+    .forEach(function(id){ $("#"+id).addEventListener("input",zakatCalc); });
+
+  /* ---- units ---- */
+  var unitCat="length";
+  var UNIT_DEFAULT={length:["mi","km"],weight:["kg","lb"],area:["m2","ft2"],volume:["l","galus"],temp:["c","f"],data:["GB","MB"]};
+  function fillUnitSelects(){
+    var U=CF.UNITS[unitCat], a=$("#un-ua"), b=$("#un-ub");
+    a.innerHTML=U.u.map(function(x){ return "<option value='"+x[0]+"'>"+x[2]+" — "+x[3]+"</option>"; }).join("");
+    b.innerHTML=a.innerHTML;
+    var d=UNIT_DEFAULT[unitCat]||[U.u[0][0],U.u[1][0]];
+    a.value=d[0]; b.value=d[1];
+  }
+  function unitsCalc(src){
+    var ua=$("#un-ua").value, ub=$("#un-ub").value;
+    if(src==="a"){
+      var v=CF.n($("#un-a").value), out=CF.convert(unitCat,ua,ub,v);
+      $("#un-b").value=plain(out,6);
+    } else {
+      var v2=CF.n($("#un-b").value), out2=CF.convert(unitCat,ub,ua,v2);
+      $("#un-a").value=plain(out2,6);
+    }
+    var av=CF.n($("#un-a").value), bv=CF.n($("#un-b").value);
+    $("#un-out").textContent=fu(av)+" "+CF.unitLabel(unitCat,ua).split(" ")[0]+" = "+fu(bv)+" "+CF.unitLabel(unitCat,ub).split(" ")[0];
+    var one=CF.convert(unitCat,ua,ub,1);
+    $("#un-eq").textContent="1 "+CF.unitLabel(unitCat,ua)+" = "+fu(one)+" "+CF.unitLabel(unitCat,ub);
+    $("#un-base").textContent=CF.UNITS[unitCat].base;
+  }
+  $$("#un-cats .chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      unitCat=c.getAttribute("data-cat");
+      $$("#un-cats .chip").forEach(function(x){ x.classList.toggle("on",x===c); });
+      fillUnitSelects(); unitsCalc("a");
+    });
+  });
+  $("#un-a").addEventListener("input",function(){ unitsCalc("a"); });
+  $("#un-b").addEventListener("input",function(){ unitsCalc("b"); });
+  $("#un-ua").addEventListener("change",function(){ unitsCalc("a"); });
+  $("#un-ub").addEventListener("change",function(){ unitsCalc("a"); });
+  $("#un-swap").addEventListener("click",function(){
+    var a=$("#un-ua").value, b=$("#un-ub").value;
+    $("#un-ua").value=b; $("#un-ub").value=a; unitsCalc("a");
+  });
+
+  /* ---- dates ---- */
+  var dtMode="conv", dtDir="g2h";
+  function todayParts(){ var d=new Date(); return {y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate()}; }
+  function hijriLabel(h){ return h.d+" "+HJ[h.m-1]+" "+h.y+" هـ"; }
+  function gregLabel(g){ return g.d+" "+GR[g.m-1]+" "+g.y+" م"; }
+  function wdName(g){ return WD[new Date(Date.UTC(g.y,g.m-1,g.d)).getUTCDay()]; }
+  function jdnWd(j){ return WD[((j+1)%7+7)%7]; }
+  function datesCalc(){
+    var t=todayParts();
+    if(dtMode==="conv"){
+      var d=CF.n($("#dt-d").value), m=CF.n($("#dt-m").value), y=CF.n($("#dt-y").value);
+      var out=$("#dt-out"), iso=$("#dt-iso"), wd=$("#dt-wd");
+      if(dtDir==="g2h"){
+        if(!CF.validGreg(y,m,d)){ out.textContent="تاريخ ميلادي غلط"; iso.textContent="—"; wd.textContent="—"; return; }
+        var h=CF.gregToHijri(y,m,d);
+        if(!h){ out.textContent="بره مدى أم القرى (1400–1499 هـ)"; iso.textContent="—"; wd.textContent="—"; return; }
+        out.textContent=hijriLabel(h);
+        iso.textContent=h.y+"-"+pad(h.m,2)+"-"+pad(h.d,2)+" هـ";
+        wd.textContent=jdnWd(CF.gregToJdn(Math.round(y),Math.round(m),Math.round(d)));
+      } else {
+        if(!CF.validHijri(y,m,d)){ out.textContent="تاريخ هجري غلط أو بره المدى (1400–1499)"; iso.textContent="—"; wd.textContent="—"; return; }
+        var g=CF.hijriToGreg(y,m,d);
+        if(!g){ out.textContent="بره المدى"; iso.textContent="—"; wd.textContent="—"; return; }
+        out.textContent=gregLabel(g);
+        iso.textContent=g.y+"-"+pad(g.m,2)+"-"+pad(g.d,2)+" م · "+GREN[g.m-1];
+        wd.textContent=wdName(g);
+      }
+    } else if(dtMode==="age"){
+      var bd=CF.n($("#ag-d").value), bm=CF.n($("#ag-m").value), by=CF.n($("#ag-y").value);
+      var a=CF.ageFrom(by,bm,bd,t.y,t.m,t.d);
+      if(!a){ $("#ag-out").textContent="تاريخ ميلاد غلط"; $("#ag-days").textContent="—"; $("#ag-next").textContent="—"; $("#ag-wd").textContent="—"; $("#ag-hijri").textContent="—"; return; }
+      $("#ag-out").textContent=a.y+" سنة و "+a.m+" شهر و "+a.d+" يوم";
+      $("#ag-days").textContent=a.days.toLocaleString("en-US");
+      var nb=CF.daysUntil(t.y,bm,bd,t.y,t.m,t.d);
+      if(nb===0) $("#ag-next").textContent="النهارده 🎉";
+      else if(nb<0) $("#ag-next").textContent="باقي "+CF.daysUntil(t.y+1,bm,bd,t.y,t.m,t.d)+" يوم";
+      else $("#ag-next").textContent="باقي "+nb+" يوم";
+      $("#ag-wd").textContent=wdName({y:Math.round(by),m:Math.round(bm),d:Math.round(bd)});
+      var hb=CF.gregToHijri(by,bm,bd);
+      $("#ag-hijri").textContent=hb?hijriLabel(hb):"—";
+    } else {
+      var ld=CF.n($("#lf-d").value), lm=CF.n($("#lf-m").value), ly=CF.n($("#lf-y").value);
+      var diff=CF.daysUntil(ly,lm,ld,t.y,t.m,t.d);
+      if(diff===null){ $("#lf-out").textContent="تاريخ غلط"; $("#lf-hijri").textContent="—"; $("#lf-wd").textContent="—"; $("#lf-weeks").textContent="—"; return; }
+      $("#lf-out").textContent = diff===0?"النهارده":(diff>0?"باقي "+diff+" يوم":"فات "+Math.abs(diff)+" يوم");
+      var h2=CF.gregToHijri(ly,lm,ld);
+      $("#lf-hijri").textContent=h2?hijriLabel(h2):"—";
+      $("#lf-wd").textContent=wdName({y:Math.round(ly),m:Math.round(lm),d:Math.round(ld)});
+      var wk=Math.floor(Math.abs(diff)/7), dy=Math.abs(diff)%7;
+      $("#lf-weeks").textContent=wk+" أسبوع و "+dy+" يوم";
+    }
+  }
+  $$("#dt-tabs .chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      dtMode=c.getAttribute("data-dt");
+      $$("#dt-tabs .chip").forEach(function(x){ x.classList.toggle("on",x===c); });
+      ["conv","age","left"].forEach(function(k){ $("#dt-"+k).classList.toggle("show",k===dtMode); });
+      datesCalc();
+    });
+  });
+  $$("#dt-dir .chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      dtDir=c.getAttribute("data-dir");
+      $$("#dt-dir .chip").forEach(function(x){ x.classList.toggle("on",x===c); });
+      if(dtDir==="g2h"){ $("#dt-y").value=2026; $("#dt-m").value=12; $("#dt-d").value=10; }
+      else { $("#dt-y").value=1448; $("#dt-m").value=7; $("#dt-d").value=1; }
+      datesCalc();
+    });
+  });
+  $("#dt-today").addEventListener("click",function(){
+    var t=todayParts();
+    if(dtDir==="g2h"){ $("#dt-y").value=t.y; $("#dt-m").value=t.m; $("#dt-d").value=t.d; }
+    else { var h=CF.gregToHijri(t.y,t.m,t.d); if(h){ $("#dt-y").value=h.y; $("#dt-m").value=h.m; $("#dt-d").value=h.d; } }
+    datesCalc();
+  });
+  ["dt-d","dt-m","dt-y","ag-d","ag-m","ag-y","lf-d","lf-m","lf-y"].forEach(function(id){
+    $("#"+id).addEventListener("input",datesCalc);
+  });
+
+  /* ---- percent ---- */
+  var pcMode="of";
+  function pctCalc(){
+    var v=CF.n($("#pc-n").value), p=CF.n($("#pc-p").value);
+    $("#pc-of-lbl").textContent=(p||0)+"%";
+    $("#pc-of-num").textContent=v.toLocaleString("en-US");
+    $("#pc-of-out").textContent=f2(CF.pctOf(v,p));
+    $("#pc-inc").textContent=f2(CF.pctInc(v,p));
+    $("#pc-dec").textContent=f2(CF.pctDec(v,p));
+    $("#pc-diff").textContent=f2(CF.pctOf(v,p));
+    var dp=CF.n($("#ds-p").value), dd=CF.n($("#ds-d").value), ds=CF.discount(dp,dd);
+    $("#ds-out").textContent=f2(ds.final);
+    $("#ds-save").textContent=f2(ds.off);
+    $("#ds-pct").textContent=(dp>0?f2(ds.final/dp*100)+" %":"—");
+    var va=CF.n($("#vt-a").value), vr=CF.n($("#vt-r").value);
+    var add=CF.vatAdd(va,vr), rem=CF.vatRemove(va,vr);
+    $("#vt-add").textContent=f2(add.total);
+    $("#vt-amt").textContent=f2(add.vat);
+    $("#vt-rem").textContent=f2(rem.net);
+    $("#vt-in").textContent=f2(rem.vat);
+    var tb=CF.n($("#tp-b").value), tt=CF.n($("#tp-t").value), tn=CF.n($("#tp-n").value), ts=CF.tipSplit(tb,tt,tn);
+    $("#tp-tot").textContent=f2(ts.total);
+    $("#tp-amt").textContent=f2(ts.tip);
+    $("#tp-per").textContent=f2(ts.per);
+    $("#tp-per2").textContent=f2(ts.perBill);
+  }
+  $$("#pc-tabs .chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      pcMode=c.getAttribute("data-pc");
+      $$("#pc-tabs .chip").forEach(function(x){ x.classList.toggle("on",x===c); });
+      ["of","disc","vat","tip"].forEach(function(k){ $("#pc-"+k).classList.toggle("show",k===pcMode); });
+      pctCalc();
+    });
+  });
+  $$("[data-vat]").forEach(function(c){
+    c.addEventListener("click",function(){ $("#vt-r").value=c.getAttribute("data-vat"); pctCalc(); });
+  });
+  ["pc-n","pc-p","ds-p","ds-d","vt-a","vt-r","tp-b","tp-t","tp-n"].forEach(function(id){
+    $("#"+id).addEventListener("input",pctCalc);
+  });
+
+  /* ---- first paint ---- */
+  fillUnitSelects();
+  loanCalc(); zakatCalc(); unitsCalc("a"); datesCalc(); pctCalc();
+
+  /* ---- offline ---- */
+  if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
+    window.addEventListener("load",function(){ navigator.serviceWorker.register("./sw.js").catch(function(){}); });
+  }
+})();
+</script>
+</body>
+</html>
