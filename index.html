@@ -138,6 +138,9 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
 .foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim2);font-size:12px;text-align:center;line-height:1.8}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .err{color:var(--bad)}
+
+/* keyboard users get a visible ring; touch and mouse clicks are unchanged */
+:focus-visible{outline:2px solid #f2b53b;outline-offset:2px}
 </style>
 </head>
 <body>
