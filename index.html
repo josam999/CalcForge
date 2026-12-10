@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Calc Forge — حاسبات في المتصفح: قرض، زكاة، وحدات، تواريخ، نسب</title>
+<title>Calc Forge | حاسبات في المتصفح: قرض، زكاة، وحدات، تواريخ، نسب</title>
 <meta name="description" content="حاسبات في المتصفح: قرض بجدول سداد كامل، زكاة بالخطوات على أساس الذهب أو الفضة، تحويل وحدات، تاريخ هجري وميلادي والعمر، ونِسب وخصم وضريبة. مفيش حساب ومفيش رفع.">
 <meta name="theme-color" content="#0b0e12">
 <meta property="og:type" content="website">
@@ -11,10 +11,10 @@
 <meta property="og:image" content="https://josam999.github.io/CalcForge/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Calc Forge — حاسبات في المتصفح">
+<meta property="og:image:alt" content="Calc Forge | حاسبات في المتصفح">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://josam999.github.io/CalcForge/og.png">
-<meta property="og:title" content="Calc Forge — حاسبات في المتصفح">
+<meta property="og:title" content="Calc Forge | حاسبات في المتصفح">
 <meta property="og:description" content="خمس حاسبات تشتغل كلها على جهازك: قرض وجدول سداد، زكاة بالخطوات، تحويل وحدات، هجري وميلادي والعمر، ونِسب وخصم وضريبة. مفيش حساب ومفيش رفع.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2b53b'/%3E%3Crect x='14' y='12' width='36' height='12' rx='3' fill='%230b0e12'/%3E%3Cg fill='%230b0e12'%3E%3Crect x='14' y='30' width='9' height='9' rx='2'/%3E%3Crect x='27.5' y='30' width='9' height='9' rx='2'/%3E%3Crect x='41' y='30' width='9' height='9' rx='2'/%3E%3Crect x='14' y='43' width='9' height='9' rx='2'/%3E%3Crect x='27.5' y='43' width='9' height='9' rx='2'/%3E%3Crect x='41' y='43' width='9' height='9' rx='2'/%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -47,6 +47,7 @@ h1 .en{font-family:var(--mono);font-weight:700}
 .badge{font-size:11.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--dim);background:rgba(255,255,255,.02);white-space:nowrap}
 .badge.on{color:var(--ok);border-color:rgba(61,220,151,.3);background:rgba(61,220,151,.07)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 10px}
+@media(max-width:619px){.tile:last-child{grid-column:1/-1}}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
 .tile{display:flex;align-items:center;gap:11px;text-align:start;background:var(--card);border:1px solid var(--line);
   border-radius:var(--r);padding:14px 12px;color:var(--ink);cursor:pointer;font-family:inherit;min-height:76px;
@@ -101,8 +102,9 @@ details.formula summary .en{font-family:var(--mono);font-size:11.5px;color:var(-
 .formula .fx{direction:ltr;text-align:left;font-family:var(--mono);font-size:13px;background:#0d131a;border:1px solid var(--line);
   border-radius:10px;padding:10px 12px;color:var(--teal);overflow-x:auto;white-space:nowrap;margin:0 0 10px}
 .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);max-height:52vh;overflow-y:auto;margin-bottom:12px;-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;width:100%;font-size:13px;min-width:420px}
-th,td{padding:8px 10px;text-align:right;border-bottom:1px solid rgba(36,48,64,.7);white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:0}
+th,td{padding:7px 7px;text-align:right;border-bottom:1px solid rgba(36,48,64,.7);white-space:nowrap}
+@media(max-width:430px){table{font-size:11.5px}th,td{padding:6px 5px}}
 th{position:sticky;top:0;background:#0f151d;color:var(--dim);font-weight:600;font-size:12px;z-index:1}
 td{font-family:var(--mono);direction:ltr;text-align:right}
 tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
@@ -139,7 +141,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
   </div>
   <div>
     <h1>Calc Forge</h1>
-    <p class="tagline">حاسبات في المتصفح: <b>قرض</b> · <b>زكاة</b> · <b>وحدات</b> · <b>تواريخ</b> · <b>نِسب</b> — كل حاجة بتتحسب على جهازك.</p>
+    <p class="tagline">حاسبات في المتصفح: <b>قرض</b> · <b>زكاة</b> · <b>وحدات</b> · <b>تواريخ</b> · <b>نِسب</b>، وكل حاجة بتتحسب على جهازك.</p>
   </div>
   <div class="badges">
     <span class="badge on">يعمل أوفلاين</span>
@@ -205,7 +207,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
   </div>
   <button class="btn" id="ln-copy">انسخ الجدول</button>
   <button class="btn ghost" id="ln-csv">نزّل CSV</button>
-  <p class="note">الأرقام بالعملة اللي بتختارها — الحاسبة مش بتعرف عملة. الفايدة السنوية ثابتة على طول المدة، مفيش مصاريف إدارية ولا تأمين ولا غرامة سداد مبكر.</p>
+  <p class="note">الأرقام بالعملة اللي بتختارها، والحاسبة مش بتعرف عملة. الفايدة السنوية ثابتة على طول المدة، مفيش مصاريف إدارية ولا تأمين ولا غرامة سداد مبكر.</p>
 </section>
 
 <!-- ================= ZAKAT ================= -->
@@ -216,9 +218,9 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
   <div class="fields two">
     <label class="f"><span>نقد في اليد <i>Cash</i></span><input id="zk-cash" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
     <label class="f"><span>أرصدة في البنك <i>Bank balances</i></span><input id="zk-bank" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
-    <label class="f"><span>ذهب — الجرامات <i>Gold grams</i></span><input id="zk-goldg" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
+    <label class="f"><span>جرامات الذهب <i>Gold grams</i></span><input id="zk-goldg" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
     <label class="f"><span>سعر جرام الذهب <i>Gold price / gram</i></span><input id="zk-goldp" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
-    <label class="f"><span>فضة — الجرامات <i>Silver grams</i></span><input id="zk-silvg" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
+    <label class="f"><span>جرامات الفضة <i>Silver grams</i></span><input id="zk-silvg" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
     <label class="f"><span>سعر جرام الفضة <i>Silver price / gram</i></span><input id="zk-silvp" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
     <label class="f"><span>أسهم وصناديق <i>Stocks</i></span><input id="zk-stock" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
     <label class="f"><span>بضاعة تجارية <i>Trade goods</i></span><input id="zk-goods" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
@@ -227,8 +229,8 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
   </div>
   <div class="sub">أساس النصاب <span style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Nisab basis</span></div>
   <div class="chips" id="zk-basis">
-    <button class="chip on" data-basis="gold">الذهب — 85 جرام</button>
-    <button class="chip" data-basis="silver">الفضة — 595 جرام</button>
+    <button class="chip on" data-basis="gold">الذهب (85 جرام)</button>
+    <button class="chip" data-basis="silver">الفضة (595 جرام)</button>
   </div>
   <div class="fields two">
     <label class="f"><span>جرامات النصاب <i>Nisab grams</i></span><input id="zk-ng" type="number" inputmode="decimal" value="85" min="1" step="any"></label>
@@ -249,7 +251,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
 <section class="panel" id="p-units">
   <button class="back" data-back>← كل الحاسبات</button>
   <h2>تحويل الوحدات <span class="en">Units</span></h2>
-  <p class="hint">اكتب في أي خانة والطرف التاني بيتحول في نفس اللحظة — الاتجاهين شغالين.</p>
+  <p class="hint">اكتب في أي خانة والطرف التاني بيتحول في نفس اللحظة، والاتجاهين شغالين.</p>
   <div class="chips" id="un-cats">
     <button class="chip on" data-cat="length">الطول</button>
     <button class="chip" data-cat="weight">الوزن</button>
@@ -352,7 +354,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
       <div class="big"><span class="lbl"><span id="pc-of-lbl">15%</span> من <span id="pc-of-num">2400</span></span><b id="pc-of-out">—</b></div>
       <div class="kv"><span>الرقم + النسبة <i style="font-family:var(--mono);font-size:11px">Increase</i></span><b id="pc-inc">—</b></div>
       <div class="kv"><span>الرقم − النسبة <i style="font-family:var(--mono);font-size:11px">Decrease</i></span><b id="pc-dec">—</b></div>
-      <div class="kv"><span>الفرق <i style="font-family:var(--mono);font-size:11px">Difference</i></span><b id="pc-diff">—</b></div>
+      <div class="kv"><span>1% من الرقم <i style="font-family:var(--mono);font-size:11px">One percent</i></span><b id="pc-diff">—</b></div>
     </div>
   </div>
 
@@ -374,7 +376,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
       <label class="f"><span>نسبة الضريبة % <i>VAT rate</i></span><input id="vt-r" type="number" inputmode="decimal" value="14" step="any"></label>
     </div>
     <div class="chips">
-      <button class="chip" data-vat="14">14% — مصر</button>
+      <button class="chip" data-vat="14">14% (مصر)</button>
       <button class="chip" data-vat="15">15%</button>
       <button class="chip" data-vat="5">5%</button>
     </div>
@@ -403,7 +405,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
 </section>
 
 <div class="foot">
-  كل الحسابات بتتم في المتصفح على جهازك — مفيش سيرفر ومفيش رفع ومفيش حساب.<br>
+  كل الحسابات بتتم في المتصفح على جهازك، مفيش سيرفر ومفيش رفع ومفيش حساب.<br>
   <span style="font-family:var(--mono);font-size:11px">Calc Forge · one HTML file · works offline</span>
 </div>
 </div>
@@ -413,6 +415,7 @@ var CF=(function(){
   "use strict";
   function n(v){ var x=typeof v==="number"?v:parseFloat(v); return isFinite(x)?x:0; }
   function r2(x){ return Math.round((x+Number.EPSILON)*100)/100; }
+  function c(v){ return (Math.round(n(v)*100)/100).toLocaleString("en-US",{maximumFractionDigits:2}); }
 
   /* ---------- loan ---------- */
   function pmt(P,annualPct,nMonths,timing){
@@ -449,8 +452,8 @@ var CF=(function(){
         items=[
           ["نقد في اليد",n(o.cash)],
           ["أرصدة في البنك",n(o.bank)],
-          ["ذهب: "+n(o.goldGrams)+" جم × "+n(o.goldPrice),goldValue],
-          ["فضة: "+n(o.silvGrams)+" جم × "+n(o.silvPrice),silverValue],
+          ["ذهب: "+c(o.goldGrams)+" جم × "+c(o.goldPrice),goldValue],
+          ["فضة: "+c(o.silvGrams)+" جم × "+c(o.silvPrice),silverValue],
           ["أسهم وصناديق",n(o.stocks)],
           ["بضاعة تجارية",n(o.goods)],
           ["فلوس لك عند الناس",n(o.receivable)]
@@ -613,6 +616,8 @@ var CF=(function(){
   function plain(x,d){ if(!isFinite(x)) return "";
     var s=x.toFixed(d===undefined?6:d); s=s.replace(/0+$/,"").replace(/\.$/,"");
     return s==="-0"?"0":s; }
+  function arPlural(k,one,two,few,many){ k=Math.round(k); if(k<=0) return ""; if(k===1) return one; if(k===2) return two; if(k<=10) return k+" "+few; return k+" "+many; }
+  function joinParts(arr){ arr=arr.filter(function(x){return x;}); return arr.join(" و "); }
   function pad(v,n){ v=String(v); while(v.length<n) v="0"+v; return v; }
 
   /* ---- navigation ---- */
@@ -739,9 +744,10 @@ var CF=(function(){
   /* ---- units ---- */
   var unitCat="length";
   var UNIT_DEFAULT={length:["mi","km"],weight:["kg","lb"],area:["m2","ft2"],volume:["l","galus"],temp:["c","f"],data:["GB","MB"]};
+  function uName(cat,key){ return CF.unitLabel(cat,key).replace(/\s*\([^)]*\)$/,""); }
   function fillUnitSelects(){
     var U=CF.UNITS[unitCat], a=$("#un-ua"), b=$("#un-ub");
-    a.innerHTML=U.u.map(function(x){ return "<option value='"+x[0]+"'>"+x[2]+" — "+x[3]+"</option>"; }).join("");
+    a.innerHTML=U.u.map(function(x){ return "<option value='"+x[0]+"'>"+x[2]+" ("+x[3]+")</option>"; }).join("");
     b.innerHTML=a.innerHTML;
     var d=UNIT_DEFAULT[unitCat]||[U.u[0][0],U.u[1][0]];
     a.value=d[0]; b.value=d[1];
@@ -756,7 +762,7 @@ var CF=(function(){
       $("#un-a").value=plain(out2,6);
     }
     var av=CF.n($("#un-a").value), bv=CF.n($("#un-b").value);
-    $("#un-out").textContent=fu(av)+" "+CF.unitLabel(unitCat,ua).split(" ")[0]+" = "+fu(bv)+" "+CF.unitLabel(unitCat,ub).split(" ")[0];
+    $("#un-out").textContent=fu(av)+" "+uName(unitCat,ua)+" = "+fu(bv)+" "+uName(unitCat,ub);
     var one=CF.convert(unitCat,ua,ub,1);
     $("#un-eq").textContent="1 "+CF.unitLabel(unitCat,ua)+" = "+fu(one)+" "+CF.unitLabel(unitCat,ub);
     $("#un-base").textContent=CF.UNITS[unitCat].base;
@@ -808,7 +814,7 @@ var CF=(function(){
       var bd=CF.n($("#ag-d").value), bm=CF.n($("#ag-m").value), by=CF.n($("#ag-y").value);
       var a=CF.ageFrom(by,bm,bd,t.y,t.m,t.d);
       if(!a){ $("#ag-out").textContent="تاريخ ميلاد غلط"; $("#ag-days").textContent="—"; $("#ag-next").textContent="—"; $("#ag-wd").textContent="—"; $("#ag-hijri").textContent="—"; return; }
-      $("#ag-out").textContent=a.y+" سنة و "+a.m+" شهر و "+a.d+" يوم";
+      $("#ag-out").textContent=joinParts([arPlural(a.y,"سنة","سنتين","سنوات","سنة"),arPlural(a.m,"شهر","شهرين","شهور","شهر"),arPlural(a.d,"يوم","يومين","أيام","يوم")]);
       $("#ag-days").textContent=a.days.toLocaleString("en-US");
       var nb=CF.daysUntil(t.y,bm,bd,t.y,t.m,t.d);
       if(nb===0) $("#ag-next").textContent="النهارده 🎉";
@@ -821,12 +827,12 @@ var CF=(function(){
       var ld=CF.n($("#lf-d").value), lm=CF.n($("#lf-m").value), ly=CF.n($("#lf-y").value);
       var diff=CF.daysUntil(ly,lm,ld,t.y,t.m,t.d);
       if(diff===null){ $("#lf-out").textContent="تاريخ غلط"; $("#lf-hijri").textContent="—"; $("#lf-wd").textContent="—"; $("#lf-weeks").textContent="—"; return; }
-      $("#lf-out").textContent = diff===0?"النهارده":(diff>0?"باقي "+diff+" يوم":"فات "+Math.abs(diff)+" يوم");
+      $("#lf-out").textContent = diff===0?"النهارده":(diff>0?"باقي "+arPlural(diff,"يوم واحد","يومين","أيام","يوم"):"فات "+arPlural(Math.abs(diff),"يوم واحد","يومين","أيام","يوم"));
       var h2=CF.gregToHijri(ly,lm,ld);
       $("#lf-hijri").textContent=h2?hijriLabel(h2):"—";
       $("#lf-wd").textContent=wdName({y:Math.round(ly),m:Math.round(lm),d:Math.round(ld)});
       var wk=Math.floor(Math.abs(diff)/7), dy=Math.abs(diff)%7;
-      $("#lf-weeks").textContent=wk+" أسبوع و "+dy+" يوم";
+      $("#lf-weeks").textContent=joinParts([arPlural(wk,"أسبوع","أسبوعين","أسابيع","أسبوع"),arPlural(dy,"يوم","يومين","أيام","يوم")])||"0 يوم";
     }
   }
   $$("#dt-tabs .chip").forEach(function(c){
@@ -865,7 +871,7 @@ var CF=(function(){
     $("#pc-of-out").textContent=f2(CF.pctOf(v,p));
     $("#pc-inc").textContent=f2(CF.pctInc(v,p));
     $("#pc-dec").textContent=f2(CF.pctDec(v,p));
-    $("#pc-diff").textContent=f2(CF.pctOf(v,p));
+    $("#pc-diff").textContent=f2(CF.pctOf(v,1));
     var dp=CF.n($("#ds-p").value), dd=CF.n($("#ds-d").value), ds=CF.discount(dp,dd);
     $("#ds-out").textContent=f2(ds.final);
     $("#ds-save").textContent=f2(ds.off);
