@@ -588,7 +588,7 @@ var CF=(function(){
   function pctOf(v,p){ return n(v)*n(p)/100; }
   function pctInc(v,p){ return n(v)*(1+n(p)/100); }
   function pctDec(v,p){ return n(v)*(1-n(p)/100); }
-  function discount(price,p){ var off=n(price)*n(p)/100; return {off:r2(off),final:r2(n(price)-off)}; }
+  function discount(price,p){ var pct=Math.min(100,Math.max(0,n(p))); var off=n(price)*pct/100; return {off:r2(off),final:r2(n(price)-off)}; }
   function vatAdd(amount,rate){ var v=n(amount)*n(rate)/100; return {vat:r2(v),total:r2(n(amount)+v)}; }
   function vatRemove(gross,rate){ var net=n(gross)/(1+n(rate)/100); return {net:r2(net),vat:r2(n(gross)-net)}; }
   function tipSplit(bill,rate,people){
