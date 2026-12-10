@@ -716,11 +716,15 @@ var CF=(function(){
         : "PMT = "+f2(P)+" × "+plain(r,6)+" ÷ (1 − (1 + "+plain(r,6)+")^−"+months+") = "+f2(out.pmt))
       : "اكتب المبلغ والمدة";
     var rows=out.rows, html=[];
-    /* when the instalment only covers the interest, almost nothing goes to the
-       principal and half the loan or more falls due in the last month: say so
-       instead of leaving the reader to work it out from a flat principal column */
-    var lastPrincipal=rows.length?rows[rows.length-1].principal:0;
-    $("#ln-warn").hidden = !(rows.length>1 && lastPrincipal>=P*0.5);
+
+    /* a loan is not being repaid when the months in the middle carry none of the
+       principal: the first payment and the last one do not count, because the
+       first can be a full instalment when the payment is at the start of the
+       month and the last is the balloon. A short loan repays in its middle
+       months, so it stays quiet. */
+    var midPaid=0;
+    for(var w=1;w<rows.length-1;w++) midPaid+=rows[w].principal;
+    $("#ln-warn").hidden = !(rows.length>=3 && midPaid<=P*0.001);
     for(var i=0;i<rows.length;i++){
       var w=rows[i];
       html.push("<tr><td>"+w.m+"</td><td>"+f2(w.payment)+"</td><td>"+f2(w.interest)+"</td><td>"+f2(w.principal)+"</td><td>"+f2(w.balance)+"</td></tr>");
