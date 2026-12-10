@@ -6,6 +6,8 @@
 <title>Calc Forge | حاسبات في المتصفح: قرض، زكاة، وحدات، تواريخ، نسب</title>
 <meta name="description" content="حاسبات في المتصفح: قرض بجدول سداد كامل، زكاة بالخطوات على أساس الذهب أو الفضة، تحويل وحدات، تاريخ هجري وميلادي والعمر، ونِسب وخصم وضريبة. مفيش حساب ومفيش رفع.">
 <meta name="theme-color" content="#0b0e12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://josam999.github.io/CalcForge/">
 <link rel="canonical" href="https://josam999.github.io/CalcForge/">
@@ -418,7 +420,23 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
 /*CORE-START*/
 var CF=(function(){
   "use strict";
-  function n(v){ var x=typeof v==="number"?v:parseFloat(v); return isFinite(x)?x:0; }
+  /* Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩) and the Arabic decimal mark (٫) are what an
+     Arabic phone keyboard types. They used to come out as NaN, so a typed number
+     silently counted as zero; every read now goes through this first. */
+  var AR_DIGITS=/[\u0660-\u0669\u06F0-\u06F9]/g, AR_SEP=/[\u066B\u060C\u066C]/g;
+  function normDigits(v){
+    if(typeof v!=="string") return v;
+    v=v.replace(AR_DIGITS,function(ch){var c=ch.charCodeAt(0);return String(c>=0x06F0?c-0x06F0:c-0x0660);})
+       .replace(AR_SEP,function(ch){return ch==="\u066B"?".":"";})
+       .replace(/\u00A0|\s/g,"");
+    /* the fields are text now, so a pasted "100,000" or "2,5" can reach us:
+       1,234,567 is thousands, a single comma with one or two digits is a decimal */
+    if(/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(v)) v=v.replace(/,/g,"");
+    else if(/^\d+,\d{1,2}$/.test(v)) v=v.replace(",",".");
+    else v=v.replace(/,/g,"");
+    return v;
+  }
+  function n(v){ var x=typeof v==="number"?v:parseFloat(normDigits(v)); return isFinite(x)?x:0; }
   function r2(x){ return Math.round((x+Number.EPSILON)*100)/100; }
   function c(v){ return (Math.round(n(v)*100)/100).toLocaleString("en-US",{maximumFractionDigits:2}); }
 
@@ -915,6 +933,14 @@ var CF=(function(){
   });
   ["pc-n","pc-p","ds-p","ds-d","vt-a","vt-r","tp-b","tp-t","tp-n"].forEach(function(id){
     $("#"+id).addEventListener("input",pctCalc);
+  });
+
+  /* A number input throws away Arabic-Indic digits before any script sees them,
+     so the fields are text boxes with a numeric keypad instead. */
+  $$("input[type=number]").forEach(function(el){
+    var mode=el.getAttribute("inputmode")||(/step="1"/.test(el.outerHTML)?"numeric":"decimal");
+    el.setAttribute("type","text"); el.setAttribute("inputmode",mode);
+    el.setAttribute("autocomplete","off");
   });
 
   /* ---- first paint ---- */
