@@ -458,9 +458,15 @@ var CF=(function(){
     if(k<=0||P<=0) return {pmt:0,total:0,interest:0,rows:[],n:0};
     var pay=pmt(P,annualPct,k,timing), rows=[], bal=P, totalPay=0, totalInt=0;
     for(var i=1;i<=k;i++){
+      /* the balance can reach zero before the last month: the payment is rounded
+         to cents, so a rounded-up instalment quietly pays the loan off early.
+         Stop there instead of adding empty rows, and let the row that clears the
+         loan pay exactly what is left - otherwise the total and the interest
+         column count payments nobody makes. */
+      if(bal<=0) break;
       var interest = (timing==="start" && i===1) ? 0 : r2(bal*r);
       var principal, payment;
-      if(i===k){ principal=r2(bal); payment=r2(principal+interest); }
+      if(i===k||bal<=r2(pay)-interest){ principal=r2(bal); payment=r2(principal+interest); }
       else { payment=r2(pay); principal=r2(payment-interest); }
       bal=r2(bal-principal);
       if(bal<0) bal=0;
