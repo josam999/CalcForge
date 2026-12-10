@@ -787,6 +787,14 @@ var CF=(function(){
 
   /* ---- dates ---- */
   var dtMode="conv", dtDir="g2h";
+  /* Days until the next birthday. A 29 February birthday falls on the 28th in a
+     normal year, and a date that does not exist must never come back as null. */
+  function nextBirthday(bm,bd,year,today){
+    var m=Math.round(CF.n(bm)), d=Math.round(CF.n(bd));
+    if(m===2&&d===29&&!CF.validGreg(year,2,29)) d=28;
+    var n=CF.daysUntil(year,m,d,today.y,today.m,today.d);
+    return n===null?0:n;
+  }
   function todayParts(){ var d=new Date(); return {y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate()}; }
   function hijriLabel(h){ return h.d+" "+HJ[h.m-1]+" "+h.y+" هـ"; }
   function gregLabel(g){ return g.d+" "+GR[g.m-1]+" "+g.y+" م"; }
@@ -816,11 +824,12 @@ var CF=(function(){
       var bd=CF.n($("#ag-d").value), bm=CF.n($("#ag-m").value), by=CF.n($("#ag-y").value);
       var a=CF.ageFrom(by,bm,bd,t.y,t.m,t.d);
       if(!a){ $("#ag-out").textContent="تاريخ ميلاد غلط"; $("#ag-days").textContent="—"; $("#ag-next").textContent="—"; $("#ag-wd").textContent="—"; $("#ag-hijri").textContent="—"; return; }
+      if(a.days<0){ $("#ag-out").textContent="تاريخ الميلاد بعد النهارده"; $("#ag-days").textContent="—"; $("#ag-next").textContent="—"; $("#ag-wd").textContent="—"; $("#ag-hijri").textContent="—"; return; }
       $("#ag-out").textContent=joinParts([arPlural(a.y,"سنة","سنتين","سنوات","سنة"),arPlural(a.m,"شهر","شهرين","شهور","شهر"),arPlural(a.d,"يوم","يومين","أيام","يوم")]);
       $("#ag-days").textContent=a.days.toLocaleString("en-US");
-      var nb=CF.daysUntil(t.y,bm,bd,t.y,t.m,t.d);
+      var nb=nextBirthday(bm,bd,t.y,t);
       if(nb===0) $("#ag-next").textContent="النهارده 🎉";
-      else if(nb<0) $("#ag-next").textContent="باقي "+CF.daysUntil(t.y+1,bm,bd,t.y,t.m,t.d)+" يوم";
+      else if(nb<0) $("#ag-next").textContent="باقي "+nextBirthday(bm,bd,t.y+1,t)+" يوم";
       else $("#ag-next").textContent="باقي "+nb+" يوم";
       $("#ag-wd").textContent=wdName({y:Math.round(by),m:Math.round(bm),d:Math.round(bd)});
       var hb=CF.gregToHijri(by,bm,bd);
