@@ -216,6 +216,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
       <tbody></tbody>
     </table>
   </div>
+  <p class="note" id="ln-msg" hidden>مفيش جدول لسه — اكتب مبلغ ومدة أكبر من صفر.</p>
   <button class="btn" id="ln-copy">انسخ الجدول</button>
   <button class="btn ghost" id="ln-csv">نزّل CSV</button>
   <p class="note">الأرقام بالعملة اللي بتختارها، والحاسبة مش بتعرف عملة. الفايدة السنوية ثابتة على طول المدة، مفيش مصاريف إدارية ولا تأمين ولا غرامة سداد مبكر.</p>
@@ -725,6 +726,7 @@ var CF=(function(){
     var midPaid=0;
     for(var w=1;w<rows.length-1;w++) midPaid+=rows[w].principal;
     $("#ln-warn").hidden = !(rows.length>=3 && midPaid<=P*0.001);
+    $("#ln-msg").hidden = true;
     for(var i=0;i<rows.length;i++){
       var w=rows[i];
       html.push("<tr><td>"+w.m+"</td><td>"+f2(w.payment)+"</td><td>"+f2(w.interest)+"</td><td>"+f2(w.principal)+"</td><td>"+f2(w.balance)+"</td></tr>");
@@ -743,8 +745,18 @@ var CF=(function(){
   }
   ["ln-p","ln-r","ln-n"].forEach(function(id){ $("#"+id).addEventListener("input",loanCalc); });
   ["ln-u","ln-t"].forEach(function(id){ $("#"+id).addEventListener("change",loanCalc); });
-  $("#ln-copy").addEventListener("click",function(){ copyText(loanTableText("\t"),this); });
+  /* with no rows, copying or downloading would carry a bare header row while the
+     table on screen says to enter an amount and a term, so they say why instead */
+  function loanRowsReady(){
+    if(LN&&LN.rows&&LN.rows.length){ $("#ln-msg").hidden=true; return true; }
+    $("#ln-msg").hidden=false; return false;
+  }
+  $("#ln-copy").addEventListener("click",function(){
+    if(!loanRowsReady()) return;
+    copyText(loanTableText("\t"),this);
+  });
   $("#ln-csv").addEventListener("click",function(){
+    if(!loanRowsReady()) return;
     var csv="\ufeff"+loanTableText(",");
     var blob=new Blob([csv],{type:"text/csv;charset=utf-8"}), url=URL.createObjectURL(blob);
     var a=document.createElement("a"); a.href=url; a.download="calcforge-loan.csv";
