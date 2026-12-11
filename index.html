@@ -657,6 +657,18 @@ var CF=(function(){
   function plain(x,d){ if(!isFinite(x)) return "";
     var s=x.toFixed(d===undefined?6:d); s=s.replace(/0+$/,"").replace(/\.$/,"");
     return s==="-0"?"0":s; }
+  /* six decimal places turn a real conversion into zero: 1 cm² is 0.0000000001 km²
+     and 1 bit is 0.000000119 MB. Small results keep six significant digits instead,
+     so the field never shows 0 for a number that is not 0. */
+  function convDigits(x){
+    var a=Math.abs(x);
+    if(!(a>0)||a>=1) return 6;
+    return Math.min(20,Math.max(6,5-Math.floor(Math.log10(a))));
+  }
+  function convNum(x){ if(!isFinite(x)) return ""; if(x===0) return "0"; return plain(x,convDigits(x)); }
+  function convShow(x){ if(x===null||!isFinite(x)) return "—";
+    var a=Math.abs(x), d=a===0?2:(a>=1000?2:(a>=1?4:6));
+    return x.toLocaleString("en-US",{maximumFractionDigits:convDigits(x)===6?d:Math.max(d,convDigits(x))}); }
   function arPlural(k,one,two,few,many){ k=Math.round(k); if(k<=0) return ""; if(k===1) return one; if(k===2) return two; if(k<=10) return k+" "+few; return k+" "+many; }
   function joinParts(arr){ arr=arr.filter(function(x){return x;}); return arr.join(" و"); }
   function pad(v,n){ v=String(v); while(v.length<n) v="0"+v; return v; }
@@ -817,15 +829,15 @@ var CF=(function(){
     var ua=$("#un-ua").value, ub=$("#un-ub").value;
     if(src==="a"){
       var v=CF.n($("#un-a").value), out=CF.convert(unitCat,ua,ub,v);
-      $("#un-b").value=plain(out,6);
+      $("#un-b").value=convNum(out);
     } else {
       var v2=CF.n($("#un-b").value), out2=CF.convert(unitCat,ub,ua,v2);
-      $("#un-a").value=plain(out2,6);
+      $("#un-a").value=convNum(out2);
     }
     var av=CF.n($("#un-a").value), bv=CF.n($("#un-b").value);
-    $("#un-out").textContent=fu(av)+" "+uName(unitCat,ua)+" = "+fu(bv)+" "+uName(unitCat,ub);
+    $("#un-out").textContent=convShow(av)+" "+uName(unitCat,ua)+" = "+convShow(bv)+" "+uName(unitCat,ub);
     var one=CF.convert(unitCat,ua,ub,1);
-    $("#un-eq").textContent="1 "+CF.unitLabel(unitCat,ua)+" = "+fu(one)+" "+CF.unitLabel(unitCat,ub);
+    $("#un-eq").textContent="1 "+CF.unitLabel(unitCat,ua)+" = "+convShow(one)+" "+CF.unitLabel(unitCat,ub);
     $("#un-base").textContent=CF.UNITS[unitCat].base;
   }
   $$("#un-cats .chip").forEach(function(c){
