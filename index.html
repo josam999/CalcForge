@@ -651,6 +651,8 @@ var CF=(function(){
 
   function f2(x){ if(x===null||!isFinite(x)) return "—";
     return x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function f2trim(x){ if(x===null||!isFinite(x)) return "—";
+    return x.toLocaleString("en-US",{maximumFractionDigits:2}); }
   function fu(x){ if(x===null||!isFinite(x)) return "—";
     var a=Math.abs(x), d=a===0?2:(a>=1000?2:(a>=1?4:6));
     return x.toLocaleString("en-US",{maximumFractionDigits:d}); }
@@ -955,25 +957,25 @@ var CF=(function(){
     var v=CF.n($("#pc-n").value), p=CF.n($("#pc-p").value);
     $("#pc-of-lbl").textContent=(p||0)+"%";
     $("#pc-of-num").textContent=v.toLocaleString("en-US");
-    $("#pc-of-out").textContent=f2(CF.pctOf(v,p));
-    $("#pc-inc").textContent=f2(CF.pctInc(v,p));
-    $("#pc-dec").textContent=f2(CF.pctDec(v,p));
-    $("#pc-diff").textContent=f2(CF.pctOf(v,1));
+    $("#pc-of-out").textContent=f2trim(CF.pctOf(v,p));
+    $("#pc-inc").textContent=f2trim(CF.pctInc(v,p));
+    $("#pc-dec").textContent=f2trim(CF.pctDec(v,p));
+    $("#pc-diff").textContent=f2trim(CF.pctOf(v,1));
     var dp=CF.n($("#ds-p").value), dd=CF.n($("#ds-d").value), ds=CF.discount(dp,dd);
-    $("#ds-out").textContent=f2(ds.final);
-    $("#ds-save").textContent=f2(ds.off);
-    $("#ds-pct").textContent=(dp>0?f2(ds.final/dp*100)+" %":"—");
+    $("#ds-out").textContent=f2trim(ds.final);
+    $("#ds-save").textContent=f2trim(ds.off);
+    $("#ds-pct").textContent=(dp>0?f2trim(ds.final/dp*100)+" %":"—");
     var va=CF.n($("#vt-a").value), vr=CF.n($("#vt-r").value);
     var add=CF.vatAdd(va,vr), rem=CF.vatRemove(va,vr);
-    $("#vt-add").textContent=f2(add.total);
-    $("#vt-amt").textContent=f2(add.vat);
-    $("#vt-rem").textContent=f2(rem.net);
-    $("#vt-in").textContent=f2(rem.vat);
+    $("#vt-add").textContent=f2trim(add.total);
+    $("#vt-amt").textContent=f2trim(add.vat);
+    $("#vt-rem").textContent=f2trim(rem.net);
+    $("#vt-in").textContent=f2trim(rem.vat);
     var tb=CF.n($("#tp-b").value), tt=CF.n($("#tp-t").value), tn=CF.n($("#tp-n").value), ts=CF.tipSplit(tb,tt,tn);
-    $("#tp-tot").textContent=f2(ts.total);
-    $("#tp-amt").textContent=f2(ts.tip);
-    $("#tp-per").textContent=f2(ts.per);
-    $("#tp-per2").textContent=f2(ts.perBill);
+    $("#tp-tot").textContent=f2trim(ts.total);
+    $("#tp-amt").textContent=f2trim(ts.tip);
+    $("#tp-per").textContent=f2trim(ts.per);
+    $("#tp-per2").textContent=f2trim(ts.perBill);
   }
   $$("#pc-tabs .chip").forEach(function(c){
     c.addEventListener("click",function(){
