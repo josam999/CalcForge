@@ -701,9 +701,14 @@ var CF=(function(){
     function done(){ if(!btn) return; var old=btn.getAttribute("data-old")||btn.textContent;
       btn.setAttribute("data-old",old); btn.textContent="اتنسخ ✓"; btn.classList.add("done");
       setTimeout(function(){ btn.textContent=old; btn.classList.remove("done"); },1500); }
+    function fail(){ if(!btn) return; var old=btn.getAttribute("data-old")||btn.textContent;
+      btn.setAttribute("data-old",old); btn.textContent="مش قادر أنسخ";
+      setTimeout(function(){ btn.textContent=old; },1500); }
     function fb(){ var ta=document.createElement("textarea"); ta.value=txt;
       ta.style.position="fixed"; ta.style.top="0"; ta.style.opacity="0"; document.body.appendChild(ta);
-      ta.focus(); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){} ta.remove(); }
+      ta.focus(); ta.select(); var ok=false;
+      try{ ok=document.execCommand("copy"); }catch(e){ ok=false; }
+      ta.remove(); ok?done():fail(); }
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,fb); }
     else fb();
   }
