@@ -194,6 +194,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
     <label class="f"><span>المدة <i>Term</i></span><span class="row"><input id="ln-n" type="number" inputmode="numeric" value="24" min="1" step="1"><select id="ln-u"><option value="m">شهور</option><option value="y">سنين</option></select></span></label>
     <label class="f"><span>نوع السداد <i>Payment timing</i></span><select id="ln-t"><option value="end">قسط في آخر الشهر (الشائع)</option><option value="start">قسط في أول الشهر</option></select></label>
   </div>
+  <p class="note" id="ln-cap" hidden>أقصى مدة في الحاسبة 600 شهر (50 سنة)، والجدول محسوب على 600 شهر.</p>
   <div class="res">
     <div class="big"><span class="lbl">القسط الشهري <i style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Monthly payment</i></span><b id="ln-pmt">—</b></div>
     <div class="kv"><span>إجمالي المدفوع <i style="font-family:var(--mono);font-size:11px">Total paid</i></span><b id="ln-total">—</b></div>
@@ -752,7 +753,10 @@ var CF=(function(){
     }
     $("#ln-tbl").querySelector("tbody").innerHTML = html.length?html.join(""):
       "<tr><td colspan='5' style='text-align:center;color:var(--dim)'>اكتب مبلغ ومدة أكبر من صفر</td></tr>";
-    if(capped) $("#ln-cnt").textContent=String(months)+" (أقصى مدة)";
+    /* the cap is said out loud next to the fields, and the count only carries it
+       when there is a schedule behind it */
+    $("#ln-cap").hidden = !capped;
+    if(capped && out.n) $("#ln-cnt").textContent=String(months)+" (أقصى مدة)";
   }
   function loanTableText(sep){
     var head=["#","القسط","فايدة","أصل","الرصيد"], lines=[head.join(sep)];
