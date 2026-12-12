@@ -194,6 +194,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
     <label class="f"><span>المدة <i>Term</i></span><span class="row"><input id="ln-n" type="number" inputmode="numeric" value="24" min="1" step="1"><select id="ln-u"><option value="m">شهور</option><option value="y">سنين</option></select></span></label>
     <label class="f"><span>نوع السداد <i>Payment timing</i></span><select id="ln-t"><option value="end">قسط في آخر الشهر (الشائع)</option><option value="start">قسط في أول الشهر</option></select></label>
   </div>
+  <p class="note err" id="ln-rate-note" hidden>الفايدة بالسالب مالهاش معنى في قرض، فالحساب ماشي على 0%.</p>
   <p class="note" id="ln-cap" hidden>أقصى مدة في الحاسبة 600 شهر (50 سنة)، والجدول محسوب على 600 شهر.</p>
   <div class="res">
     <div class="big"><span class="lbl">القسط الشهري <i style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Monthly payment</i></span><b id="ln-pmt">—</b></div>
@@ -724,6 +725,11 @@ var CF=(function(){
   function loanCalc(){
     var P=CF.n($("#ln-p").value), rate=CF.n($("#ln-r").value), term=CF.n($("#ln-n").value),
         unit=$("#ln-u").value, timing=$("#ln-t").value;
+    /* a negative rate produced a payment smaller than the principal and a total
+       below it, which reads like a real schedule of numbers that mean nothing */
+    var negRate=rate<0;
+    if(negRate) rate=0;
+    $("#ln-rate-note").hidden=!negRate;
     var months=unit==="y"?Math.round(term*12):Math.round(term);
     var capped=false;
     if(months>600){ months=600; capped=true; }
