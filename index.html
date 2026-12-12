@@ -147,7 +147,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
 <div class="wrap">
 <header class="top">
   <div class="mark" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#0b0e12" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="3" width="16" height="5" rx="1.6"/><g fill="#0b0e12" stroke="none"><rect x="4" y="10.5" width="4" height="4" rx="1"/><rect x="10" y="10.5" width="4" height="4" rx="1"/><rect x="16" y="10.5" width="4" height="4" rx="1"/><rect x="4" y="16.5" width="4" height="4" rx="1"/><rect x="10" y="16.5" width="4" height="4" rx="1"/><rect x="16" y="16.5" width="4" height="4" rx="1"/></g></svg>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0b0e12" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="3" width="16" height="5" rx="1.6"/><g fill="#0b0e12" stroke="none"><rect x="4" y="10.5" width="4" height="4" rx="1"/><rect x="10" y="10.5" width="4" height="4" rx="1"/><rect x="16" y="10.5" width="4" height="4" rx="1"/><rect x="4" y="16.5" width="4" height="4" rx="1"/><rect x="10" y="16.5" width="4" height="4" rx="1"/><rect x="16" y="16.5" width="4" height="4" rx="1"/></g></svg>
   </div>
   <div>
     <h1>Calc Forge</h1>
@@ -162,23 +162,23 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
 
 <div class="grid" id="grid">
   <button class="tile" data-open="loan">
-    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg></span>
+    <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg></span>
     <span class="tt"><b>القرض</b><small>Loan</small></span>
   </button>
   <button class="tile" data-open="zakat">
-    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3m0 12v3M5 12H3m18 0h-2M7 7l1.5 1.5m7 7L17 17M7 17l1.5-1.5m7-7L17 7"/><circle cx="12" cy="12" r="3.6"/></svg></span>
+    <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3m0 12v3M5 12H3m18 0h-2M7 7l1.5 1.5m7 7L17 17M7 17l1.5-1.5m7-7L17 7"/><circle cx="12" cy="12" r="3.6"/></svg></span>
     <span class="tt"><b>الزكاة</b><small>Zakat</small></span>
   </button>
   <button class="tile" data-open="units">
-    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18v8H3z"/><path d="M7 8v3m4-3v5m4-5v3m4-3v5"/></svg></span>
+    <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18v8H3z"/><path d="M7 8v3m4-3v5m4-5v3m4-3v5"/></svg></span>
     <span class="tt"><b>الوحدات</b><small>Units</small></span>
   </button>
   <button class="tile" data-open="dates">
-    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4m8-4v4"/></svg></span>
+    <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4m8-4v4"/></svg></span>
     <span class="tt"><b>التواريخ</b><small>Dates</small></span>
   </button>
   <button class="tile" data-open="pct">
-    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span>
+    <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span>
     <span class="tt"><b>النِسب</b><small>Percent</small></span>
   </button>
 </div>
@@ -191,7 +191,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
   <div class="fields two">
     <label class="f"><span>المبلغ <i>Principal</i></span><input id="ln-p" type="number" inputmode="decimal" value="100000" min="0" step="any"></label>
     <label class="f"><span>الفايدة السنوية % <i>Annual rate</i></span><input id="ln-r" type="number" inputmode="decimal" value="12" min="0" step="any"></label>
-    <label class="f"><span>المدة <i>Term</i></span><span class="row"><input id="ln-n" type="number" inputmode="numeric" value="24" min="1" step="1"><select id="ln-u"><option value="m">شهور</option><option value="y">سنين</option></select></span></label>
+    <label class="f"><span>المدة <i>Term</i></span><span class="row"><input id="ln-n" type="number" inputmode="numeric" value="24" min="1" step="1"><select id="ln-u" aria-label="وحدة المدة: شهور أو سنين"><option value="m">شهور</option><option value="y">سنين</option></select></span></label>
     <label class="f"><span>نوع السداد <i>Payment timing</i></span><select id="ln-t"><option value="end">قسط في آخر الشهر (الشائع)</option><option value="start">قسط في أول الشهر</option></select></label>
   </div>
   <p class="note err" id="ln-rate-note" hidden>الفايدة بالسالب مالهاش معنى في قرض، فالحساب ماشي على 0%.</p>
@@ -275,8 +275,8 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
     <button class="chip" data-cat="data">البيانات</button>
   </div>
   <div class="fields two">
-    <label class="f"><span>من <i>From</i></span><span class="row"><input id="un-a" type="number" inputmode="decimal" value="1" step="any"><select id="un-ua"></select></span></label>
-    <label class="f"><span>إلى <i>To</i></span><span class="row"><input id="un-b" type="number" inputmode="decimal" step="any"><select id="un-ub"></select></span></label>
+    <label class="f"><span>من <i>From</i></span><span class="row"><input id="un-a" type="number" inputmode="decimal" value="1" step="any"><select id="un-ua" aria-label="الوحدة الأولى"></select></span></label>
+    <label class="f"><span>إلى <i>To</i></span><span class="row"><input id="un-b" type="number" inputmode="decimal" step="any"><select id="un-ub" aria-label="الوحدة التانية"></select></span></label>
   </div>
   <button class="btn ghost" id="un-swap">⇄ اقلب الاتجاه</button>
   <div class="res">
