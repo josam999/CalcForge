@@ -420,6 +420,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
       <div class="kv"><span>نصيب الشخص قبل البقشيش <i style="font-family:var(--mono);font-size:11px">Each, bill only</i></span><b id="tp-per2">—</b></div>
     </div>
     <p class="note err" id="tp-rate-note" hidden>البقشيش بالسالب مالهاش معنى، فالحساب ماشي على 0%.</p>
+    <p class="note" id="tp-round-note" hidden></p>
     <p class="note" id="tp-note" hidden>عدد الأشخاص لازم يكون 1 على الأقل، فالحساب على شخص واحد.</p>
   </div>
 </section>
@@ -516,6 +517,9 @@ var CF=(function(){
     var nisabValue=r2(grams*price), rate=n(o.rate), due=0, status="";
     if(nisabValue<=0){ status="محتاج سعر الجرام"; }
     else if(base<nisabValue){ status="ما تجبش الزكاة"; }
+    /* a zero rate with a base above nisab is not the same answer as "zakat is
+       due": the verdict said تجب الزكاة in green next to an amount of 0.00 */
+    else if(!(rate>0)){ status="النسبة 0% فالمبلغ صفر"; }
     else { status="تجب الزكاة"; due=r2(base*rate/100); }
     return {items:items,steps:steps,owned:owned,debts:debts,base:base,nisabValue:nisabValue,
             grams:grams,price:price,basis:o.basis,rate:rate,due:due,status:status};
@@ -834,12 +838,12 @@ var CF=(function(){
       receivable:v["zk-rec"], debts:v["zk-debt"],
       basis:basis, nisabGrams:v["zk-ng"], rate:zrate
     });
-    $("#zk-due").textContent = z.status==="تجب الزكاة"?f2(z.due):"—";
+    $("#zk-due").textContent = (z.status==="تجب الزكاة"||z.status==="النسبة 0% فالمبلغ صفر")?f2(z.due):"—";
     $("#zk-base").textContent=f2(z.base);
     $("#zk-nisab").textContent=z.nisabValue>0?f2(z.nisabValue):"اكتب سعر الجرام";
     var st=$("#zk-state");
     st.textContent=z.status;
-    st.className = z.status==="تجب الزكاة"?"ok":(z.status==="ما تجبش الزكاة"?"":"bad");
+    st.className = z.status==="تجب الزكاة"?"ok":(z.status==="ما تجبش الزكاة"||z.status==="النسبة 0% فالمبلغ صفر"?"":"bad");
     var li=[];
     z.steps.forEach(function(s){ li.push("<li><span>"+s.label+"</span><b>"+f2(s.value)+"</b></li>"); });
     li.push("<li class='tot'><span>إجمالي اللي تملكه</span><b>"+f2(z.owned)+"</b></li>");
@@ -847,7 +851,7 @@ var CF=(function(){
     li.push("<li class='tot'><span>الوعاء الزكوي</span><b>"+f2(z.base)+"</b></li>");
     li.push("<li><span>النصاب = "+(z.basis==="gold"?"الذهب":"الفضة")+" "+(z.grams||0)+" جم × سعر الجرام "+(z.price?f2(z.price):"؟")+"</span><b>"+(z.nisabValue>0?f2(z.nisabValue):"—")+"</b></li>");
     li.push("<li><span>الوعاء "+(z.nisabValue>0?(z.base>=z.nisabValue?"≥":"<"):"؟")+" النصاب</span><b>"+z.status+"</b></li>");
-    if(z.status==="تجب الزكاة")
+    if(z.status==="تجب الزكاة"||z.status==="النسبة 0% فالمبلغ صفر")
       li.push("<li><span>الزكاة = "+f2(z.base)+" × "+(z.rate||0)+"%</span><b>"+f2(z.due)+"</b></li>");
     $("#zk-steps").innerHTML=li.join("");
   }
@@ -1020,6 +1024,11 @@ var CF=(function(){
     $("#vt-in").textContent=f2trim(rem.vat);
     var tb=CF.n($("#tp-b").value), tt=CF.n($("#tp-t").value), tn=CF.n($("#tp-n").value), ts=CF.tipSplit(tb,tt,tn);
     $("#tp-rate-note").hidden=!ts.clamped;
+    /* 2.5 people was silently split three ways */
+    var tp=Math.max(1,Math.round(tn));
+    var rounded=tn>=1&&Math.abs(tn-tp)>1e-9;
+    $("#tp-round-note").hidden=!rounded;
+    if(rounded) $("#tp-round-note").textContent="عدد الأشخاص بيتقرّب لرقم صحيح، فالحساب على "+tp+".";
     $("#tp-tot").textContent=f2trim(ts.total);
     $("#tp-amt").textContent=f2trim(ts.tip);
     $("#tp-per").textContent=f2trim(ts.per);
