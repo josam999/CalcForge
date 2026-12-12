@@ -634,10 +634,12 @@ var CF=(function(){
   }
 
   /* ---------- percent ---------- */
-  function pctOf(v,p){ return n(v)*n(p)/100; }
+  /* divide first: 1e308 × 50 overflows to Infinity before the division and the
+     cell reads "—" for a percentage that is perfectly computable */
+  function pctOf(v,p){ return n(v)/100*n(p); }
   function pctInc(v,p){ return n(v)*(1+n(p)/100); }
   function pctDec(v,p){ return n(v)*(1-n(p)/100); }
-  function discount(price,p){ var pct=Math.min(100,Math.max(0,n(p))); var off=n(price)*pct/100; return {off:r2(off),final:r2(n(price)-off),clamped:n(p)>100||n(p)<0,pct:pct}; }
+  function discount(price,p){ var pct=Math.min(100,Math.max(0,n(p))); var off=n(price)/100*pct; return {off:r2(off),final:r2(n(price)-off),clamped:n(p)>100||n(p)<0,pct:pct}; }
   /* a negative rate is not a smaller VAT or a smaller tip: it printed a negative
      tax amount and a total below the bill, so the rate floor is said out loud */
   function vatAdd(amount,rate){ var rt=Math.max(0,n(rate)), v=n(amount)*rt/100; return {vat:r2(v),total:r2(n(amount)+v),clamped:n(rate)<0}; }
@@ -664,14 +666,23 @@ var CF=(function(){
   var HJ=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
   var WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 
-  function f2(x){ if(x===null||!isFinite(x)) return "—";
+  /* a number past a quadrillion is shown in short form: toLocaleString on 1e308
+     prints three hundred and nine digits, which wrecks the layout, and -0 prints
+     as "-0", which reads as a bug. Every formatter goes through these two. */
+  var HUGE=1e15;
+  function isHuge(x){ return isFinite(x)&&Math.abs(x)>=HUGE; }
+  function sci(x){ var a=Math.abs(x), e=Math.floor(Math.log10(a)), m=x/Math.pow(10,e);
+    return (Math.round(m*1000)/1000)+"e"+e; }
+  function f2(x){ if(x===null||!isFinite(x)) return "—"; if(x===0) x=0; if(isHuge(x)) return sci(x);
     return x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
-  function f2trim(x){ if(x===null||!isFinite(x)) return "—";
+  function f2trim(x){ if(x===null||!isFinite(x)) return "—"; if(x===0) x=0; if(isHuge(x)) return sci(x);
     return x.toLocaleString("en-US",{maximumFractionDigits:2}); }
-  function fu(x){ if(x===null||!isFinite(x)) return "—";
+  function fu(x){ if(x===null||!isFinite(x)) return "—"; if(x===0) x=0; if(isHuge(x)) return sci(x);
     var a=Math.abs(x), d=a===0?2:(a>=1000?2:(a>=1?4:6));
     return x.toLocaleString("en-US",{maximumFractionDigits:d}); }
-  function plain(x,d){ if(!isFinite(x)) return "";
+  function fNum(x){ if(x===null||!isFinite(x)) return "—"; if(x===0) x=0; if(isHuge(x)) return sci(x);
+    return x.toLocaleString("en-US"); }
+  function plain(x,d){ if(!isFinite(x)) return ""; if(x===0) x=0; if(isHuge(x)) return sci(x);
     var s=x.toFixed(d===undefined?6:d); s=s.replace(/0+$/,"").replace(/\.$/,"");
     return s==="-0"?"0":s; }
   /* six decimal places turn a real conversion into zero: 1 cm² is 0.0000000001 km²
@@ -685,7 +696,7 @@ var CF=(function(){
   function convNum(x){ if(!isFinite(x)) return ""; if(x===0) return "0"; return plain(x,convDigits(x)); }
   /* the summary line used to round to four places while the box beside it showed
      the full number: "1 ميل = 1.6093 كيلومتر" next to 1.609344. Same digits now. */
-  function convShow(x){ if(x===null||!isFinite(x)) return "—";
+  function convShow(x){ if(x===null||!isFinite(x)) return "—"; if(x===0) x=0; if(isHuge(x)) return sci(x);
     return x.toLocaleString("en-US",{maximumFractionDigits:convDigits(x)}); }
   function arPlural(k,one,two,few,many){ k=Math.round(k); if(k<=0) return ""; if(k===1) return one; if(k===2) return two; if(k<=10) return k+" "+few; return k+" "+many; }
   function joinParts(arr){ arr=arr.filter(function(x){return x;}); return arr.join(" و"); }
@@ -1005,7 +1016,7 @@ var CF=(function(){
   function pctCalc(){
     var v=CF.n($("#pc-n").value), p=CF.n($("#pc-p").value);
     $("#pc-of-lbl").textContent=(p||0)+"%";
-    $("#pc-of-num").textContent=v.toLocaleString("en-US");
+    $("#pc-of-num").textContent=fNum(v);
     $("#pc-of-out").textContent=f2trim(CF.pctOf(v,p));
     $("#pc-inc").textContent=f2trim(CF.pctInc(v,p));
     $("#pc-dec").textContent=f2trim(CF.pctDec(v,p));
