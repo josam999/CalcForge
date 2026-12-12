@@ -258,6 +258,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
     <div class="kv"><span>الحكم <i style="font-family:var(--mono);font-size:11px">Status</i></span><b id="zk-state">—</b></div>
   </div>
   <div class="sub">الخطوات <span style="font-family:var(--mono);font-size:11px;color:var(--dim2)">Working</span></div>
+  <p class="note err" id="zk-note" hidden>الأرقام بالسالب بتتحسب صفر، ونسبة الزكاة من 0% لـ 100% بس.</p>
   <ul class="steps" id="zk-steps"></ul>
   <div class="warnbox"><b>اقرا ده:</b> أسعار الجرام وأساس النصاب وجرامات النصاب كلها أرقام إنت اللي بتدخلها، والحاسبة مش بتجيب سعر ولا بتفتي. النصاب الافتراضي 85 جرام ذهب أو 595 جرام فضة، ولو المذهب اللي بتتبعه مختلف غيّر الجرامات. الحول والحاجات غير العادية (فلوس عليها حول، ديون مشكوك فيها، عروض تجارية) اسأل فيها شيخ، والحاسبة دي مجرد آلة حساب.</div>
 </section>
@@ -402,6 +403,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
       <div class="kv"><span>لو المبلغ شامل الضريبة <i style="font-family:var(--mono);font-size:11px">Remove VAT</i></span><b id="vt-rem">—</b></div>
       <div class="kv"><span>الضريبة جوّه المبلغ الشامل <i style="font-family:var(--mono);font-size:11px">VAT inside</i></span><b id="vt-in">—</b></div>
     </div>
+    <p class="note err" id="vt-note" hidden>نسبة الضريبة بالسالب مالهاش معنى، فالحساب ماشي على 0%.</p>
     <p class="note">سعر الضريبة القياسي في مصر 14%، وإنت اللي بتغيّره. فيه سلع وخدمات بنسب تانية أو معفاة، فاتأكد من النسبة اللي على الفاتورة.</p>
   </div>
 
@@ -417,6 +419,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
       <div class="kv"><span>نصيب الشخص <i style="font-family:var(--mono);font-size:11px">Per person</i></span><b id="tp-per">—</b></div>
       <div class="kv"><span>نصيب الشخص قبل البقشيش <i style="font-family:var(--mono);font-size:11px">Each, bill only</i></span><b id="tp-per2">—</b></div>
     </div>
+    <p class="note err" id="tp-rate-note" hidden>البقشيش بالسالب مالهاش معنى، فالحساب ماشي على 0%.</p>
     <p class="note" id="tp-note" hidden>عدد الأشخاص لازم يكون 1 على الأقل، فالحساب على شخص واحد.</p>
   </div>
 </section>
@@ -631,11 +634,13 @@ var CF=(function(){
   function pctInc(v,p){ return n(v)*(1+n(p)/100); }
   function pctDec(v,p){ return n(v)*(1-n(p)/100); }
   function discount(price,p){ var pct=Math.min(100,Math.max(0,n(p))); var off=n(price)*pct/100; return {off:r2(off),final:r2(n(price)-off),clamped:n(p)>100||n(p)<0,pct:pct}; }
-  function vatAdd(amount,rate){ var v=n(amount)*n(rate)/100; return {vat:r2(v),total:r2(n(amount)+v)}; }
-  function vatRemove(gross,rate){ var net=n(gross)/(1+n(rate)/100); return {net:r2(net),vat:r2(n(gross)-net)}; }
+  /* a negative rate is not a smaller VAT or a smaller tip: it printed a negative
+     tax amount and a total below the bill, so the rate floor is said out loud */
+  function vatAdd(amount,rate){ var rt=Math.max(0,n(rate)), v=n(amount)*rt/100; return {vat:r2(v),total:r2(n(amount)+v),clamped:n(rate)<0}; }
+  function vatRemove(gross,rate){ var rt=Math.max(0,n(rate)), net=n(gross)/(1+rt/100); return {net:r2(net),vat:r2(n(gross)-net),clamped:n(rate)<0}; }
   function tipSplit(bill,rate,people){
-    var k=Math.max(1,Math.round(n(people))), t=n(bill)*n(rate)/100, total=n(bill)+t;
-    return {tip:r2(t),total:r2(total),per:r2(total/k),perBill:r2(n(bill)/k)};
+    var rt=Math.max(0,n(rate)), k=Math.max(1,Math.round(n(people))), t=n(bill)*rt/100, total=n(bill)+t;
+    return {tip:r2(t),total:r2(total),per:r2(total/k),perBill:r2(n(bill)/k),clamped:n(rate)<0};
   }
 
   return {n:n,r2:r2,pmt:pmt,loan:loan,zakat:zakat,UNITS:UNITS,convert:convert,unitLabel:unitLabel,
@@ -736,11 +741,14 @@ var CF=(function(){
     var capped=false;
     if(months>600){ months=600; capped=true; }
     var out=CF.loan(P,rate,months,timing); LN=out;
-    $("#ln-pmt").textContent=f2(out.pmt);
-    $("#ln-total").textContent=f2(out.total);
-    $("#ln-int").textContent=f2(out.interest);
+    /* with no schedule there is no monthly payment to show: printing 0.00 for a
+       100,000 loan over zero months reads like an answer */
+    var has=out.n>0;
+    $("#ln-pmt").textContent=has?f2(out.pmt):"—";
+    $("#ln-total").textContent=has?f2(out.total):"—";
+    $("#ln-int").textContent=has?f2(out.interest):"—";
     $("#ln-cnt").textContent=out.n?String(out.n):"—";
-    $("#ln-ratio").textContent=P>0?f2(out.interest/P*100)+" %":"—";
+    $("#ln-ratio").textContent=(has&&P>0)?f2(out.interest/P*100)+" %":"—";
     var r=rate/1200;
     $("#ln-fx").textContent = (months>0&&P>0)
       ? (r===0
@@ -808,13 +816,23 @@ var CF=(function(){
     });
   });
   function zakatCalc(){
+    /* the fields are text boxes now, so min="0" never stopped a minus sign:
+       a negative cash or a negative debt moved the zakatable base, and a negative
+       rate printed a negative amount of zakat owed */
+    var neg=false, v={};
+    ["zk-cash","zk-bank","zk-goldg","zk-goldp","zk-silvg","zk-silvp","zk-stock","zk-goods","zk-rec","zk-debt","zk-ng"].forEach(function(id){
+      var x=CF.n($("#"+id).value); if(x<0){ neg=true; x=0; } v[id]=x;
+    });
+    var zrate=CF.n($("#zk-rate").value);
+    if(zrate<0||zrate>100){ neg=true; zrate=Math.max(0,Math.min(100,zrate)); }
+    $("#zk-note").hidden=!neg;
     var z=CF.zakat({
-      cash:$("#zk-cash").value, bank:$("#zk-bank").value,
-      goldGrams:$("#zk-goldg").value, goldPrice:$("#zk-goldp").value,
-      silvGrams:$("#zk-silvg").value, silvPrice:$("#zk-silvp").value,
-      stocks:$("#zk-stock").value, goods:$("#zk-goods").value,
-      receivable:$("#zk-rec").value, debts:$("#zk-debt").value,
-      basis:basis, nisabGrams:$("#zk-ng").value, rate:$("#zk-rate").value
+      cash:v["zk-cash"], bank:v["zk-bank"],
+      goldGrams:v["zk-goldg"], goldPrice:v["zk-goldp"],
+      silvGrams:v["zk-silvg"], silvPrice:v["zk-silvp"],
+      stocks:v["zk-stock"], goods:v["zk-goods"],
+      receivable:v["zk-rec"], debts:v["zk-debt"],
+      basis:basis, nisabGrams:v["zk-ng"], rate:zrate
     });
     $("#zk-due").textContent = z.status==="تجب الزكاة"?f2(z.due):"—";
     $("#zk-base").textContent=f2(z.base);
@@ -995,11 +1013,13 @@ var CF=(function(){
     $("#ds-note").hidden=!ds.clamped;
     var va=CF.n($("#vt-a").value), vr=CF.n($("#vt-r").value);
     var add=CF.vatAdd(va,vr), rem=CF.vatRemove(va,vr);
+    $("#vt-note").hidden=!(add.clamped||rem.clamped);
     $("#vt-add").textContent=f2trim(add.total);
     $("#vt-amt").textContent=f2trim(add.vat);
     $("#vt-rem").textContent=f2trim(rem.net);
     $("#vt-in").textContent=f2trim(rem.vat);
     var tb=CF.n($("#tp-b").value), tt=CF.n($("#tp-t").value), tn=CF.n($("#tp-n").value), ts=CF.tipSplit(tb,tt,tn);
+    $("#tp-rate-note").hidden=!ts.clamped;
     $("#tp-tot").textContent=f2trim(ts.total);
     $("#tp-amt").textContent=f2trim(ts.tip);
     $("#tp-per").textContent=f2trim(ts.per);
