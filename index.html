@@ -452,7 +452,10 @@ var CF=(function(){
     return v;
   }
   function n(v){ var x=typeof v==="number"?v:parseFloat(normDigits(v)); return isFinite(x)?x:0; }
-  function r2(x){ return Math.round((x+Number.EPSILON)*100)/100; }
+  /* rounding to two places multiplies by a hundred, and a hundred times 1e308 is
+     Infinity: a big figure came back as Infinity and the panel printed "—" beside
+     a verdict. Past 1e13 the cents are meaningless anyway, so the value passes. */
+  function r2(x){ if(!isFinite(x)||Math.abs(x)>=1e13) return x; return Math.round((x+Number.EPSILON)*100)/100; }
   function c(v){ return (Math.round(n(v)*100)/100).toLocaleString("en-US",{maximumFractionDigits:2}); }
 
   /* ---------- loan ---------- */
@@ -520,7 +523,8 @@ var CF=(function(){
     /* a zero rate with a base above nisab is not the same answer as "zakat is
        due": the verdict said تجب الزكاة in green next to an amount of 0.00 */
     else if(!(rate>0)){ status="النسبة 0% فالمبلغ صفر"; }
-    else { status="تجب الزكاة"; due=r2(base*rate/100); }
+    /* divide before multiplying: base × rate overflows before the division */
+    else { status="تجب الزكاة"; due=r2(base/100*rate); }
     return {items:items,steps:steps,owned:owned,debts:debts,base:base,nisabValue:nisabValue,
             grams:grams,price:price,basis:o.basis,rate:rate,due:due,status:status};
   }
@@ -849,6 +853,9 @@ var CF=(function(){
       receivable:v["zk-rec"], debts:v["zk-debt"],
       basis:basis, nisabGrams:v["zk-ng"], rate:zrate
     });
+    /* a verdict next to two dashes is the app asserting something it cannot show:
+       when the figures do not fit in a number, the status says that instead */
+    if(!isFinite(z.base)||!isFinite(z.due)) z.status="الأرقام أكبر من إن الحاسبة تعرضها";
     $("#zk-due").textContent = (z.status==="تجب الزكاة"||z.status==="النسبة 0% فالمبلغ صفر")?f2(z.due):"—";
     $("#zk-base").textContent=f2(z.base);
     $("#zk-nisab").textContent=z.nisabValue>0?f2(z.nisabValue):"اكتب سعر الجرام";
