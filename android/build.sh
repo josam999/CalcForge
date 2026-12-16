@@ -78,14 +78,13 @@ if [ -n "${FORGE_KEYSTORE:-}" ]; then
         --v2-signing-enabled true \
         --v3-signing-enabled true \
         --min-sdk-version 24 \
-        --out "$ROOT/$APP.apk" \
+        --out "$WORK/$APP.apk" \
         "$WORK/aligned.apk"
 else
     echo "!! no FORGE_KEYSTORE: writing an unsigned APK, not for release" >&2
-    cp "$WORK/aligned.apk" "$ROOT/$APP.apk"
+    cp "$WORK/aligned.apk" "$WORK/$APP.apk"
 fi
 
 echo "== result"
-ls -l "$ROOT/$APP.apk"
-sha256sum "$ROOT/$APP.apk" | cut -d' ' -f1 > "$WORK/apk.sha256"
-cat "$WORK/apk.sha256"
+ls -l "$WORK/$APP.apk"
+sha256sum "$WORK/$APP.apk" | cut -d' ' -f1 | tee "$WORK/apk.sha256"

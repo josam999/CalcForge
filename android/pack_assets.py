@@ -16,7 +16,7 @@ import sys
 
 SKIP_DIRS = {
     ".git", ".github", "android", "node_modules", "tests", "checks", "test",
-    "worker", "backup", ".vscode", "__pycache__",
+    "worker", "backup", "store", ".vscode", "__pycache__",
 }
 SKIP_FILES = {
     ".gitignore", ".nojekyll", "package.json", "package-lock.json",

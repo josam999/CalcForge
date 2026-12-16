@@ -58,6 +58,9 @@ jobs:
           VERSION_NAME: "1.${{ github.run_number }}"
         run: bash android/build.sh
 
+      - name: Put the APK where the site can serve it
+        run: cp "android/build/calcforge.apk" "calcforge.apk"
+
       - name: Verify what was built
         env:
           FORGE_KEYSTORE_PASSWORD: ${{ secrets.FORGE_KEYSTORE_PASSWORD }}
