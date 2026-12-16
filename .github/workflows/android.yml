@@ -2,7 +2,9 @@ name: Build APK
 
 # Builds the app from source with the SDK's own tools (no Gradle, no bundled
 # binaries) and publishes the result at calcforge.apk in the repository root, so
-# the download link never changes.
+# the download link never changes. The same run deploys the site, because a
+# push made with the workflow token does not trigger other workflows: without
+# this the page would keep serving the previous APK.
 
 on:
   workflow_dispatch:
@@ -13,10 +15,19 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   apk:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
@@ -62,8 +73,6 @@ jobs:
         run: cp "android/build/calcforge.apk" "calcforge.apk"
 
       - name: Verify what was built
-        env:
-          FORGE_KEYSTORE_PASSWORD: ${{ secrets.FORGE_KEYSTORE_PASSWORD }}
         run: |
           set -e
           APK=calcforge.apk
@@ -73,7 +82,7 @@ jobs:
             exit 1
           fi
           "$BUILD_TOOLS/aapt2" dump badging "$APK" | head -20
-          unzip -l "$APK" | grep -c "assets/www/" | sed 's/^/bundled files: /'
+          echo "bundled files: $(unzip -l "$APK" | grep -c 'assets/www/')"
           {
             echo "### APK"
             echo ""
@@ -87,18 +96,35 @@ jobs:
             echo "Download: https://josam999.github.io/CalcForge/$APK"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Publish to the repository root
+      - name: Drop the build directory before the site is packaged
+        run: rm -rf android/build
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+      - name: Publish the APK into the repository
         run: |
           set -e
           git config user.name "forge-bot"
           git config user.email "forge-bot@users.noreply.github.com"
-          git add calcforge.apk
-          git commit -m "Publish the Android app, build ${{ github.run_number }}" || echo "nothing new to publish"
           for i in 1 2 3; do
-            git fetch origin main
+            git fetch -q origin main
             git reset --soft origin/main
             git add calcforge.apk
-            git commit -m "Publish the Android app, build ${{ github.run_number }}" || echo "unchanged"
-            if git push origin HEAD:main; then break; fi
+            if git diff --cached --quiet; then
+              echo "the repository already has this build"
+              exit 0
+            fi
+            git commit -q -m "Publish the Android app, build ${{ github.run_number }}"
+            if git push -q origin HEAD:main; then
+              echo "pushed $(git rev-parse --short HEAD)"
+              exit 0
+            fi
+            echo "push lost a race, retrying"
             sleep 5
           done
+          echo "::error::could not publish the APK after three attempts"
+          exit 1
